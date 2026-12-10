@@ -15,29 +15,30 @@ import (
 	"encoding/json"
 )
 
-// ErrorCode Error code: * `request_cannot_be_parsed` - The query parameters or JSON payload contains some errors   that prevented us from parsing it (wrong type/surpassed limits). * `request_read_timeout` - The request body could not be read before the connection timed out. * `secret_api_key_required` - secret API key in header is missing or empty. * `secret_api_key_not_found` - No Fingerprint workspace found for specified secret API key. * `public_api_key_required` - public API key in header is missing or empty. * `public_api_key_not_found` - No Fingerprint workspace found for specified public API key. * `subscription_not_active` - Fingerprint workspace is not active. * `wrong_region` - Server and workspace region differ. * `feature_not_enabled` - This feature (for example, Delete API) is not enabled for your workspace. * `visitor_not_found` - The specified visitor ID was not found. It never existed or it may have already been deleted. * `too_many_requests` - The limit on secret API key requests per second has been exceeded. * `state_not_ready` - The event specified with event ID is   not ready for updates yet. Try again.   This error happens in rare cases when update API is called immediately   after receiving the event ID on the client. In case you need to send   information right away, we recommend using the JS agent API instead. * `failed` - Internal server error. * `event_not_found` - The specified event ID was not found. It never existed, expired, or it has been deleted. * `missing_module` - The request is invalid because it is missing a required module. * `payload_too_large` - The request payload is too large and cannot be processed. * `service_unavailable` - The service was unable to process the request. * `ruleset_not_found` - The specified ruleset was not found. It never existed or it has been deleted.
+// ErrorCode Error code: * `request_cannot_be_parsed` - The query parameters or JSON payload contains some errors   that prevented us from parsing it (wrong type/surpassed limits). * `request_read_timeout` - The request body could not be read before the connection timed out. * `secret_api_key_required` - secret API key in header is missing or empty. * `secret_api_key_not_found` - No Fingerprint workspace found for specified secret API key. * `public_api_key_required` - public API key in header is missing or empty. * `public_api_key_not_found` - No Fingerprint workspace found for specified public API key. * `subscription_not_active` - Fingerprint workspace is not active. * `wrong_region` - Server and workspace region differ. * `feature_not_enabled` - This feature (for example, Delete API) is not enabled for your workspace. * `visitor_not_found` - The specified visitor ID was not found. It never existed or it may have already been deleted. * `too_many_requests` - The limit on secret API key requests per second has been exceeded. * `state_not_ready` - The event specified with event ID is   not ready for updates yet. Try again.   This error happens in rare cases when update API is called immediately   after receiving the event ID on the client. In case you need to send   information right away, we recommend using the JavaScript agent API instead. * `failed` - Internal server error. * `event_not_found` - The specified event ID was not found. It never existed, expired, or it has been deleted. * `missing_module` - The request is invalid because it is missing a required module. * `payload_too_large` - The request payload is too large and cannot be processed. * `service_unavailable` - The service was unable to process the request. * `ruleset_not_found` - The specified ruleset was not found. It never existed or it has been deleted. * `label_submission_not_found` - The specified label submission was not found. It never existed, or it is   older than the 30 days submissions are retained for.
 type ErrorCode string
 
 // List of ErrorCode
 const (
-	ErrorCodeRequestCannotBeParsed ErrorCode = "request_cannot_be_parsed"
-	ErrorCodeRequestReadTimeout    ErrorCode = "request_read_timeout"
-	ErrorCodeSecretAPIKeyRequired  ErrorCode = "secret_api_key_required"
-	ErrorCodeSecretAPIKeyNotFound  ErrorCode = "secret_api_key_not_found"
-	ErrorCodePublicAPIKeyRequired  ErrorCode = "public_api_key_required"
-	ErrorCodePublicAPIKeyNotFound  ErrorCode = "public_api_key_not_found"
-	ErrorCodeSubscriptionNotActive ErrorCode = "subscription_not_active"
-	ErrorCodeWrongRegion           ErrorCode = "wrong_region"
-	ErrorCodeFeatureNotEnabled     ErrorCode = "feature_not_enabled"
-	ErrorCodeVisitorNotFound       ErrorCode = "visitor_not_found"
-	ErrorCodeTooManyRequests       ErrorCode = "too_many_requests"
-	ErrorCodeStateNotReady         ErrorCode = "state_not_ready"
-	ErrorCodeFailed                ErrorCode = "failed"
-	ErrorCodeEventNotFound         ErrorCode = "event_not_found"
-	ErrorCodeMissingModule         ErrorCode = "missing_module"
-	ErrorCodePayloadTooLarge       ErrorCode = "payload_too_large"
-	ErrorCodeServiceUnavailable    ErrorCode = "service_unavailable"
-	ErrorCodeRulesetNotFound       ErrorCode = "ruleset_not_found"
+	ErrorCodeRequestCannotBeParsed   ErrorCode = "request_cannot_be_parsed"
+	ErrorCodeRequestReadTimeout      ErrorCode = "request_read_timeout"
+	ErrorCodeSecretAPIKeyRequired    ErrorCode = "secret_api_key_required"
+	ErrorCodeSecretAPIKeyNotFound    ErrorCode = "secret_api_key_not_found"
+	ErrorCodePublicAPIKeyRequired    ErrorCode = "public_api_key_required"
+	ErrorCodePublicAPIKeyNotFound    ErrorCode = "public_api_key_not_found"
+	ErrorCodeSubscriptionNotActive   ErrorCode = "subscription_not_active"
+	ErrorCodeWrongRegion             ErrorCode = "wrong_region"
+	ErrorCodeFeatureNotEnabled       ErrorCode = "feature_not_enabled"
+	ErrorCodeVisitorNotFound         ErrorCode = "visitor_not_found"
+	ErrorCodeTooManyRequests         ErrorCode = "too_many_requests"
+	ErrorCodeStateNotReady           ErrorCode = "state_not_ready"
+	ErrorCodeFailed                  ErrorCode = "failed"
+	ErrorCodeEventNotFound           ErrorCode = "event_not_found"
+	ErrorCodeMissingModule           ErrorCode = "missing_module"
+	ErrorCodePayloadTooLarge         ErrorCode = "payload_too_large"
+	ErrorCodeServiceUnavailable      ErrorCode = "service_unavailable"
+	ErrorCodeRulesetNotFound         ErrorCode = "ruleset_not_found"
+	ErrorCodeLabelSubmissionNotFound ErrorCode = "label_submission_not_found"
 )
 
 // All allowed values of ErrorCode enum
@@ -60,6 +61,7 @@ var AllowedErrorCodeEnumValues = []ErrorCode{
 	ErrorCodePayloadTooLarge,
 	ErrorCodeServiceUnavailable,
 	ErrorCodeRulesetNotFound,
+	ErrorCodeLabelSubmissionNotFound,
 }
 
 func (v *ErrorCode) UnmarshalJSON(src []byte) error {
