@@ -50,6 +50,8 @@ type APIClient struct {
 	// API Services
 
 	FingerprintAPI FingerprintAPI
+
+	LabelsAPI LabelsAPI
 }
 
 type service struct {
@@ -69,6 +71,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.FingerprintAPI = (*FingerprintAPIService)(&c.common)
+	c.LabelsAPI = (*LabelsAPIService)(&c.common)
 
 	return c
 }
