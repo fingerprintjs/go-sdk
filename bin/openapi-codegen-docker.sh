@@ -39,46 +39,21 @@ cleanup() {
     done < "$LIST_FILE"
 }
 
-# The generator reads a retagged copy of the schema, so res/ stays a verbatim copy of the published one.
-# It must live under the repo root because Docker only mounts ${PWD}.
+# The generator reads a retagged copy, so res/ stays identical to the published schema.
+# It lives under the repo root because Docker only mounts ${PWD}.
 RETAGGED_SPEC="res/.retagged-schema.yaml"
 
-# Moves the Fraud Labels operations from the Fingerprint tag to a Labels tag, so the generator emits
-# them in a separate LabelsAPI interface. Labels is the tag these operations have in the upstream
-# schema source; the published schema for SDKs collapses every tag into Fingerprint.
-#
-# openapi.FingerprintAPI (aliased as fingerprint.API for the deprecated WithFingerprintAPI option) must
-# stay at its 8 methods until the next major version, because adding methods to it breaks every
-# customer implementation. Any new operation in the schema needs a non-Fingerprint tag here. If one is
-# missed, it lands in FingerprintAPI and the 8-method test doubles stop compiling:
-# options_test.go FingerprintApiImpl and functional_test/functional_test.go MockFingerprintAPI.
+# Moves the label operations to a Labels tag so they generate into LabelsAPI. SDK users implement
+# FingerprintAPI (as fingerprint.API) for WithFingerprintAPI, so it must keep its 8 methods until the
+# next major version; new operations need their own tag here too. If one is missed, FingerprintApiImpl
+# in options_test.go stops compiling.
 retag_spec() {
   node - res/fingerprint-server-api-v4.yaml "$RETAGGED_SPEC" <<'JS'
 const fs = require('fs');
 const [source, destination] = process.argv.slice(2);
-
-const labelsOperations = new Set([
-  'submitEventFraudLabels',
-  'startFraudLabelsUpload',
-  'submitBulkFraudLabels',
-  'listLabelSubmissions',
-  'getLabelSubmission',
-]);
-
-const lines = fs.readFileSync(source, 'utf8').split('\n');
-
-lines.forEach((line, i) => {
-  const match = line.match(/^\s+operationId: (\w+)$/);
-  if (match && labelsOperations.has(match[1])) {
-    let j = i - 1;
-    while (!/^\s+tags:$/.test(lines[j])) {
-      j--;
-    }
-    lines[j + 1] = lines[j + 1].replace('- Fingerprint', '- Labels');
-  }
-});
-
-fs.writeFileSync(destination, lines.join('\n'));
+const ops = 'submitEventFraudLabels|startFraudLabelsUpload|submitBulkFraudLabels|listLabelSubmissions|getLabelSubmission';
+const pattern = new RegExp(`- Fingerprint(\\n\\s+operationId: (?:${ops})\\n)`, 'g');
+fs.writeFileSync(destination, fs.readFileSync(source, 'utf8').replace(pattern, '- Labels$1'));
 JS
 }
 
@@ -107,6 +82,7 @@ move_docs() {
 }
 
 trap 'rm -f "$RETAGGED_SPEC"' EXIT
+# Retag before prepare_directory, so a failure stops before generated files are deleted.
 retag_spec
 prepare_directory
 run_generator
