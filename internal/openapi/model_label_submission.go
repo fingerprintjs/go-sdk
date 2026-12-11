@@ -23,7 +23,7 @@ var _ MappedNullable = &LabelSubmission{}
 // LabelSubmission The status of an async label submission.
 type LabelSubmission struct {
 	// The ID of this submission.
-	SourceId string `json:"source_id"`
+	SourceID string `json:"source_id"`
 	// How the labels were submitted. Submissions made in the Dashboard are listed alongside your own: * `server_api` - labels submitted through `POST /labels/bulk`. * `api_csv` - a CSV file uploaded through `POST /labels/upload`. * `dashboard_csv` - a CSV file uploaded in the Dashboard. * `dashboard_bulk` - labels for events selected in bulk in the Dashboard. * `dashboard_event` - labels attached to a single event in the Dashboard. * `dashboard_visitor` - labels attached to a visitor in the Dashboard.  A plain string rather than an enum, so treat a value not listed here as another way of submitting labels.
 	SourceType string `json:"source_type"`
 	// The name of the uploaded file, for a submission made by uploading a CSV file. Omitted for every other type of submission.
@@ -58,7 +58,7 @@ func (o LabelSubmission) MarshalJSON() ([]byte, error) {
 
 func (o LabelSubmission) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["source_id"] = o.SourceId
+	toSerialize["source_id"] = o.SourceID
 	toSerialize["source_type"] = o.SourceType
 	if !IsNil(o.SourceContext) {
 		toSerialize["source_context"] = o.SourceContext

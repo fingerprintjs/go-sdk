@@ -22,7 +22,7 @@ var _ MappedNullable = &LabelSubmissionBulkResult{}
 // LabelSubmissionBulkResult The result of a bulk label submission.
 type LabelSubmissionBulkResult struct {
 	// The ID of this submission.
-	SourceId string `json:"source_id"`
+	SourceID string `json:"source_id"`
 	// How the labels were submitted. Always `server_api` for `POST /labels/bulk`. See `source_type` on `GET /label-submissions/{source_id}` for every value.
 	SourceType string                     `json:"source_type"`
 	Status     LabelSubmissionBulkOutcome `json:"status"`
@@ -43,7 +43,7 @@ func (o LabelSubmissionBulkResult) MarshalJSON() ([]byte, error) {
 
 func (o LabelSubmissionBulkResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["source_id"] = o.SourceId
+	toSerialize["source_id"] = o.SourceID
 	toSerialize["source_type"] = o.SourceType
 	toSerialize["status"] = o.Status
 	if !IsNil(o.Errors) {

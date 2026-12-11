@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SourceId** | **string** | The ID of this submission. | 
+**SourceID** | **string** | The ID of this submission. | 
 **SourceType** | **string** | How the labels were submitted. Always `server_api` for `POST /labels/bulk`. See `source_type` on `GET /label-submissions/{source_id}` for every value. | 
 **Status** | [**LabelSubmissionBulkOutcome**](LabelSubmissionBulkOutcome.md) |  | 
 **Errors** | Pointer to [**map[string][]LabelSubmissionError**](array.md) | Map of Event IDs to the reasons they were rejected. Omitted when `status` is `queued`. | [optional] 

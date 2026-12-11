@@ -22,7 +22,7 @@ var _ MappedNullable = &LabelSubmissionEventResult{}
 // LabelSubmissionEventResult The result of a synchronous label submission.
 type LabelSubmissionEventResult struct {
 	// The ID of this submission.
-	SourceId string `json:"source_id"`
+	SourceID string `json:"source_id"`
 	// How the labels were submitted. Always `server_api` for `POST /labels`. See `source_type` on `GET /label-submissions/{source_id}` for every value.
 	SourceType string `json:"source_type"`
 	// The event ID that was labelled.
@@ -45,7 +45,7 @@ func (o LabelSubmissionEventResult) MarshalJSON() ([]byte, error) {
 
 func (o LabelSubmissionEventResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["source_id"] = o.SourceId
+	toSerialize["source_id"] = o.SourceID
 	toSerialize["source_type"] = o.SourceType
 	toSerialize["event_id"] = o.EventID
 	toSerialize["status"] = o.Status

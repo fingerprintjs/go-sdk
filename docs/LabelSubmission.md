@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SourceId** | **string** | The ID of this submission. | 
+**SourceID** | **string** | The ID of this submission. | 
 **SourceType** | **string** | How the labels were submitted. Submissions made in the Dashboard are listed alongside your own: * `server_api` - labels submitted through `POST /labels/bulk`. * `api_csv` - a CSV file uploaded through `POST /labels/upload`. * `dashboard_csv` - a CSV file uploaded in the Dashboard. * `dashboard_bulk` - labels for events selected in bulk in the Dashboard. * `dashboard_event` - labels attached to a single event in the Dashboard. * `dashboard_visitor` - labels attached to a visitor in the Dashboard.  A plain string rather than an enum, so treat a value not listed here as another way of submitting labels.  | 
 **SourceContext** | Pointer to **string** | The name of the uploaded file, for a submission made by uploading a CSV file. Omitted for every other type of submission. | [optional] 
 **SubmittedAt** | **time.Time** | RFC3339 timestamp when the labels were submitted. | 

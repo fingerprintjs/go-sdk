@@ -1052,7 +1052,7 @@ paths:
             Service Temporarily Unavailable. Nothing was stored; the request can be retried as is.
       summary: Submit Fraud Labels for an event
       tags:
-      - Fingerprint
+      - Labels
   /labels/upload:
     post:
       description: |
@@ -1122,7 +1122,7 @@ paths:
           description: Internal server error.
       summary: Start a Fraud Labels upload
       tags:
-      - Fingerprint
+      - Labels
   /labels/bulk:
     post:
       description: |
@@ -1194,7 +1194,7 @@ paths:
           description: Internal server error.
       summary: Submit a batch of Fraud Labels
       tags:
-      - Fingerprint
+      - Labels
   /label-submissions:
     get:
       description: |
@@ -1279,7 +1279,7 @@ paths:
           description: Internal server error.
       summary: List label submissions
       tags:
-      - Fingerprint
+      - Labels
   /label-submissions/{source_id}:
     get:
       description: |
@@ -1357,7 +1357,7 @@ paths:
           description: Internal server error.
       summary: Get a label submission
       tags:
-      - Fingerprint
+      - Labels
 components:
   schemas:
     LinkedId:
