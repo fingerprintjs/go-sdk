@@ -56,6 +56,8 @@ func WithHTTPClient(httpClient *http.Client) ConfigOption {
 
 // Deprecated: Use WithClientInterface instead.
 // WithFingerprintAPI sets a custom Fingerprint API implementation.
+//
+// TODO(v9): remove WithFingerprintAPI, the API interface and apiAdapter.
 func WithFingerprintAPI(fingerprintAPI API) ConfigOption {
 	return func(c *Client) {
 		c.api.FingerprintAPI = apiAdapter{FingerprintAPI: c.api.FingerprintAPI, user: fingerprintAPI}
