@@ -1,7 +1,10 @@
 package fingerprint
 
 import (
+	"context"
 	"net/http"
+
+	"github.com/fingerprintjs/go-sdk/v8/internal/openapi"
 )
 
 // ConfigOption is a functional option for configuring the Client.
@@ -55,8 +58,47 @@ func WithHTTPClient(httpClient *http.Client) ConfigOption {
 // WithFingerprintAPI sets a custom Fingerprint API implementation.
 func WithFingerprintAPI(fingerprintAPI API) ConfigOption {
 	return func(c *Client) {
-		c.api.FingerprintAPI = fingerprintAPI
+		c.api.FingerprintAPI = apiAdapter{FingerprintAPI: c.api.FingerprintAPI, user: fingerprintAPI}
 	}
+}
+
+// apiAdapter routes the frozen API methods to the user's implementation.
+// Methods added to the generated interface later fall through to the real service.
+type apiAdapter struct {
+	openapi.FingerprintAPI
+	user API
+}
+
+func (a apiAdapter) DeleteVisitorData(visitorID string) APIDeleteVisitorDataRequest {
+	return a.user.DeleteVisitorData(visitorID)
+}
+
+func (a apiAdapter) DeleteVisitorDataExecute(ctx context.Context, r APIDeleteVisitorDataRequest) (*http.Response, error) {
+	return a.user.DeleteVisitorDataExecute(ctx, r)
+}
+
+func (a apiAdapter) GetEvent(eventID string) APIGetEventRequest {
+	return a.user.GetEvent(eventID)
+}
+
+func (a apiAdapter) GetEventExecute(ctx context.Context, r APIGetEventRequest) (*Event, *http.Response, error) {
+	return a.user.GetEventExecute(ctx, r)
+}
+
+func (a apiAdapter) SearchEvents() APISearchEventsRequest {
+	return a.user.SearchEvents()
+}
+
+func (a apiAdapter) SearchEventsExecute(ctx context.Context, r APISearchEventsRequest) (*EventSearch, *http.Response, error) {
+	return a.user.SearchEventsExecute(ctx, r)
+}
+
+func (a apiAdapter) UpdateEvent(eventID string) APIUpdateEventRequest {
+	return a.user.UpdateEvent(eventID)
+}
+
+func (a apiAdapter) UpdateEventExecute(ctx context.Context, r APIUpdateEventRequest) (*http.Response, error) {
+	return a.user.UpdateEventExecute(ctx, r)
 }
 
 // WithClientInterface sets a custom ClientInterface implementation.

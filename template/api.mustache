@@ -51,7 +51,10 @@ type {{classname}}Service service
 
 type {{#structPrefix}}{{&classname}}{{/structPrefix}}{{^structPrefix}}Api{{/structPrefix}}{{operationId}}Request struct {
 {{#generateInterfaces}}
-	ApiService {{classname}}
+	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	ApiService interface {
+		{{nickname}}Execute(ctx context.Context, r {{#structPrefix}}{{&classname}}{{/structPrefix}}{{^structPrefix}}Api{{/structPrefix}}{{operationId}}Request) ({{#returnType}}{{^isArray}}{{^returnTypeIsPrimitive}}{{^isResponseFile}}*{{/isResponseFile}}{{/returnTypeIsPrimitive}}{{/isArray}}{{{.}}}, {{/returnType}}*http.Response, error)
+	}
 {{/generateInterfaces}}{{^generateInterfaces}}
 	ApiService *{{classname}}Service
 {{/generateInterfaces}}

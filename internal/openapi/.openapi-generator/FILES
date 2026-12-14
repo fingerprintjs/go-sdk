@@ -6,7 +6,6 @@
 README.md
 api/openapi.yaml
 api_fingerprint.go
-api_labels.go
 client.go
 configuration.go
 docs/BotInfo.md
