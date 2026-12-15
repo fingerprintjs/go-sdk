@@ -51,7 +51,12 @@ type {{classname}}Service service
 
 type {{#structPrefix}}{{&classname}}{{/structPrefix}}{{^structPrefix}}Api{{/structPrefix}}{{operationId}}Request struct {
 {{#generateInterfaces}}
-	ApiService {{classname}}
+	// The service used to execute the request. Set by the {{nickname}} method on {{classname}}Service.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
+	ApiService interface {
+		{{nickname}}Execute(ctx context.Context, r {{#structPrefix}}{{&classname}}{{/structPrefix}}{{^structPrefix}}Api{{/structPrefix}}{{operationId}}Request) ({{#returnType}}{{^isArray}}{{^returnTypeIsPrimitive}}{{^isResponseFile}}*{{/isResponseFile}}{{/returnTypeIsPrimitive}}{{/isArray}}{{{.}}}, {{/returnType}}*http.Response, error)
+	}
 {{/generateInterfaces}}{{^generateInterfaces}}
 	ApiService *{{classname}}Service
 {{/generateInterfaces}}

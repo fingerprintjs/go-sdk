@@ -68,6 +68,8 @@ nameMappings:
   sdk_platform: SDKPlatform
   sdk_version: SDKVersion
   high_recall_id: HighRecallID
+  source_id: SourceID
+  upload_url: UploadURL
 
 files:
   fingerprint_version.go.mustache:

@@ -70,24 +70,25 @@ type Error = openapi.Error
 type ErrorCode = openapi.ErrorCode
 
 const (
-	ErrorCodeRequestCannotBeParsed = openapi.ErrorCodeRequestCannotBeParsed
-	ErrorCodeRequestReadTimeout    = openapi.ErrorCodeRequestReadTimeout
-	ErrorCodeSecretAPIKeyRequired  = openapi.ErrorCodeSecretAPIKeyRequired
-	ErrorCodeSecretAPIKeyNotFound  = openapi.ErrorCodeSecretAPIKeyNotFound
-	ErrorCodePublicAPIKeyRequired  = openapi.ErrorCodePublicAPIKeyRequired
-	ErrorCodePublicAPIKeyNotFound  = openapi.ErrorCodePublicAPIKeyNotFound
-	ErrorCodeSubscriptionNotActive = openapi.ErrorCodeSubscriptionNotActive
-	ErrorCodeWrongRegion           = openapi.ErrorCodeWrongRegion
-	ErrorCodeFeatureNotEnabled     = openapi.ErrorCodeFeatureNotEnabled
-	ErrorCodeVisitorNotFound       = openapi.ErrorCodeVisitorNotFound
-	ErrorCodeTooManyRequests       = openapi.ErrorCodeTooManyRequests
-	ErrorCodeStateNotReady         = openapi.ErrorCodeStateNotReady
-	ErrorCodeFailed                = openapi.ErrorCodeFailed
-	ErrorCodeEventNotFound         = openapi.ErrorCodeEventNotFound
-	ErrorCodeMissingModule         = openapi.ErrorCodeMissingModule
-	ErrorCodePayloadTooLarge       = openapi.ErrorCodePayloadTooLarge
-	ErrorCodeServiceUnavailable    = openapi.ErrorCodeServiceUnavailable
-	ErrorCodeRulesetNotFound       = openapi.ErrorCodeRulesetNotFound
+	ErrorCodeRequestCannotBeParsed   = openapi.ErrorCodeRequestCannotBeParsed
+	ErrorCodeRequestReadTimeout      = openapi.ErrorCodeRequestReadTimeout
+	ErrorCodeSecretAPIKeyRequired    = openapi.ErrorCodeSecretAPIKeyRequired
+	ErrorCodeSecretAPIKeyNotFound    = openapi.ErrorCodeSecretAPIKeyNotFound
+	ErrorCodePublicAPIKeyRequired    = openapi.ErrorCodePublicAPIKeyRequired
+	ErrorCodePublicAPIKeyNotFound    = openapi.ErrorCodePublicAPIKeyNotFound
+	ErrorCodeSubscriptionNotActive   = openapi.ErrorCodeSubscriptionNotActive
+	ErrorCodeWrongRegion             = openapi.ErrorCodeWrongRegion
+	ErrorCodeFeatureNotEnabled       = openapi.ErrorCodeFeatureNotEnabled
+	ErrorCodeVisitorNotFound         = openapi.ErrorCodeVisitorNotFound
+	ErrorCodeTooManyRequests         = openapi.ErrorCodeTooManyRequests
+	ErrorCodeStateNotReady           = openapi.ErrorCodeStateNotReady
+	ErrorCodeFailed                  = openapi.ErrorCodeFailed
+	ErrorCodeEventNotFound           = openapi.ErrorCodeEventNotFound
+	ErrorCodeMissingModule           = openapi.ErrorCodeMissingModule
+	ErrorCodePayloadTooLarge         = openapi.ErrorCodePayloadTooLarge
+	ErrorCodeServiceUnavailable      = openapi.ErrorCodeServiceUnavailable
+	ErrorCodeRulesetNotFound         = openapi.ErrorCodeRulesetNotFound
+	ErrorCodeLabelSubmissionNotFound = openapi.ErrorCodeLabelSubmissionNotFound
 )
 
 type ErrorResponse = openapi.ErrorResponse
@@ -122,6 +123,41 @@ const (
 
 type Integration = openapi.Integration
 type IntegrationSubintegration = openapi.IntegrationSubintegration
+type LabelSubmission = openapi.LabelSubmission
+type LabelSubmissionBulkEvent = openapi.LabelSubmissionBulkEvent
+type LabelSubmissionBulkOutcome = openapi.LabelSubmissionBulkOutcome
+
+const (
+	LabelSubmissionBulkOutcomeQueued   = openapi.LabelSubmissionBulkOutcomeQueued
+	LabelSubmissionBulkOutcomeRejected = openapi.LabelSubmissionBulkOutcomeRejected
+)
+
+type LabelSubmissionBulkRequest = openapi.LabelSubmissionBulkRequest
+type LabelSubmissionBulkResult = openapi.LabelSubmissionBulkResult
+type LabelSubmissionError = openapi.LabelSubmissionError
+type LabelSubmissionEventOutcome = openapi.LabelSubmissionEventOutcome
+
+const (
+	LabelSubmissionEventOutcomeApplied   = openapi.LabelSubmissionEventOutcomeApplied
+	LabelSubmissionEventOutcomeUnchanged = openapi.LabelSubmissionEventOutcomeUnchanged
+	LabelSubmissionEventOutcomeRejected  = openapi.LabelSubmissionEventOutcomeRejected
+)
+
+type LabelSubmissionEventRequest = openapi.LabelSubmissionEventRequest
+type LabelSubmissionEventResult = openapi.LabelSubmissionEventResult
+type LabelSubmissionLabel = openapi.LabelSubmissionLabel
+type LabelSubmissionSearch = openapi.LabelSubmissionSearch
+type LabelSubmissionStatus = openapi.LabelSubmissionStatus
+
+const (
+	LabelSubmissionStatusQueued    = openapi.LabelSubmissionStatusQueued
+	LabelSubmissionStatusRunning   = openapi.LabelSubmissionStatusRunning
+	LabelSubmissionStatusCompleted = openapi.LabelSubmissionStatusCompleted
+	LabelSubmissionStatusFailed    = openapi.LabelSubmissionStatusFailed
+)
+
+type LabelSubmissionUploadDestination = openapi.LabelSubmissionUploadDestination
+type LabelSubmissionUploadRequest = openapi.LabelSubmissionUploadRequest
 type LabelsInner = openapi.LabelsInner
 type PluginsInner = openapi.PluginsInner
 type PluginsInnerMimeTypesInner = openapi.PluginsInnerMimeTypesInner

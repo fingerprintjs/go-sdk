@@ -122,7 +122,7 @@ type Event struct {
 	VpnMlScore *float64 `json:"vpn_ml_score,omitempty"`
 	// Local timezone which is used in timezone_mismatch method.
 	VPNOriginTimezone *string `json:"vpn_origin_timezone,omitempty"`
-	// Country of the request (Android SDK version >= 2.4.0, iOS SDK version >= 2.9.0, JS agent >= 3.12.9 / 4.0.2), ISO 3166 format or unknown.
+	// Country of the request (Android SDK version >= 2.4.0, iOS SDK version >= 2.9.0, JavaScript agent >= 3.12.9 / 4.0.2), ISO 3166 format or unknown.
 	VPNOriginCountry *string     `json:"vpn_origin_country,omitempty"`
 	VPNMethods       *VPNMethods `json:"vpn_methods,omitempty"`
 	// Flag indicating if the request came from a high-activity visitor.
@@ -131,7 +131,7 @@ type Event struct {
 	RareDevice                 *bool                       `json:"rare_device,omitempty"`
 	RareDevicePercentileBucket *RareDevicePercentileBucket `json:"rare_device_percentile_bucket,omitempty"`
 	RawDeviceAttributes        *RawDeviceAttributes        `json:"raw_device_attributes,omitempty"`
-	// Each label returns a prediction (true or false) for a specific use case (label field) based on a machine learning score. The machine learning score is determined by a model trained on customer data for that use case. This field is in the beta phase and only available to select customers. If you are interested, please [contact our support team](https://fingerprint.com/support/).
+	// Fraud Score predictions for this event, one item per label with an active Fraud Score model in your workspace. Each item returns a prediction (true or false) for a specific label, based on a machine learning score from a model trained on the fraud labels you submitted. Use predictions as one input to your fraud decisions, alongside your own investigation, rather than as the only basis for decisions that significantly affect your users. Available only to workspaces with Fraud Score enabled.
 	Labels               []LabelsInner `json:"labels,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

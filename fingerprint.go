@@ -8,7 +8,20 @@ import (
 	"github.com/fingerprintjs/go-sdk/v8/internal/openapi"
 )
 
-type API = openapi.FingerprintAPI
+// API is the interface that WithFingerprintAPI accepts. New endpoints will not be added to it.
+//
+// Deprecated: Use ClientInterface instead to mock calls to the Server API.
+type API interface {
+	DeleteVisitorData(visitorID string) APIDeleteVisitorDataRequest
+	DeleteVisitorDataExecute(ctx context.Context, r APIDeleteVisitorDataRequest) (*http.Response, error)
+	GetEvent(eventID string) APIGetEventRequest
+	GetEventExecute(ctx context.Context, r APIGetEventRequest) (*Event, *http.Response, error)
+	SearchEvents() APISearchEventsRequest
+	SearchEventsExecute(ctx context.Context, r APISearchEventsRequest) (*EventSearch, *http.Response, error)
+	UpdateEvent(eventID string) APIUpdateEventRequest
+	UpdateEventExecute(ctx context.Context, r APIUpdateEventRequest) (*http.Response, error)
+}
+
 type APIDeleteVisitorDataRequest = openapi.ApiDeleteVisitorDataRequest
 type APIGetEventRequest = openapi.ApiGetEventRequest
 type APISearchEventsRequest = openapi.ApiSearchEventsRequest

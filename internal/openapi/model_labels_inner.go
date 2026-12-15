@@ -22,10 +22,16 @@ var _ MappedNullable = &LabelsInner{}
 // LabelsInner struct for LabelsInner
 type LabelsInner struct {
 	// Customer-facing label name defined by the customer.
-	Label      string `json:"label"`
-	Prediction *bool  `json:"prediction,omitempty"`
+	Label string `json:"label"`
+	// The fraud category of the label, chosen when the label was created, for example `payment_fraud` or `account_takeover`.
+	Category   *string `json:"category,omitempty"`
+	Prediction *bool   `json:"prediction,omitempty"`
 	// Raw model score between 0 and 1.
-	MlScore              *float64 `json:"ml_score,omitempty"`
+	MlScore *float64 `json:"ml_score,omitempty"`
+	// The version of the model that produced this prediction. Each label has a separate model for each platform (web, iOS and Android) with its own version, so compare versions only for the same label and platform.
+	Version *string `json:"version,omitempty"`
+	// The threshold this prediction used. `prediction` is `true` when `ml_score` is greater than or equal to `threshold`. You can change the threshold for each label in the Dashboard.
+	Threshold            *float64 `json:"threshold,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,11 +48,20 @@ func (o LabelsInner) MarshalJSON() ([]byte, error) {
 func (o LabelsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["label"] = o.Label
+	if !IsNil(o.Category) {
+		toSerialize["category"] = o.Category
+	}
 	if !IsNil(o.Prediction) {
 		toSerialize["prediction"] = o.Prediction
 	}
 	if !IsNil(o.MlScore) {
 		toSerialize["ml_score"] = o.MlScore
+	}
+	if !IsNil(o.Version) {
+		toSerialize["version"] = o.Version
+	}
+	if !IsNil(o.Threshold) {
+		toSerialize["threshold"] = o.Threshold
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -92,8 +107,11 @@ func (o *LabelsInner) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "label")
+		delete(additionalProperties, "category")
 		delete(additionalProperties, "prediction")
 		delete(additionalProperties, "ml_score")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "threshold")
 		o.AdditionalProperties = additionalProperties
 	}
 
