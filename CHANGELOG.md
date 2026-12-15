@@ -1,5 +1,15 @@
 # Fingerprint Pro Server Go SDK
 
+## 8.11.0-test.0
+
+### Minor Changes
+
+- **events**: Add `category`, `version`, and `threshold` fields to `Labels` smart signal items ([ac6591d](https://github.com/fingerprintjs/go-sdk/commit/ac6591dacd98282b017e5e165f50b5cd90e68f0d))
+
+### Patch Changes
+
+- `fingerprint.API` and the `ApiService` field on `APIDeleteVisitorDataRequest`, `APIGetEventRequest`, `APISearchEventsRequest`, and `APIUpdateEventRequest` are now deprecated in favor of `ClientInterface` and will be removed in the next major version. ([141fdd3](https://github.com/fingerprintjs/go-sdk/commit/141fdd325d00787e4b8ed5f68e6d41b202b7aef8))
+
 ## 8.10.1
 
 ### Patch Changes

@@ -4,5 +4,8 @@
   "initialVersions": {
     "go-sdk": "8.10.1"
   },
-  "changesets": []
+  "changesets": [
+    "frozen-fingerprint-api",
+    "labels-smart-signal-fields"
+  ]
 }
