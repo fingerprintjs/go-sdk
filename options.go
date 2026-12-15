@@ -60,12 +60,13 @@ func WithHTTPClient(httpClient *http.Client) ConfigOption {
 // TODO(v9): remove WithFingerprintAPI, the API interface and apiAdapter.
 func WithFingerprintAPI(fingerprintAPI API) ConfigOption {
 	return func(c *Client) {
-		c.api.FingerprintAPI = apiAdapter{FingerprintAPI: c.api.FingerprintAPI, user: fingerprintAPI}
+		c.api.FingerprintAPI = apiAdapter{user: fingerprintAPI}
 	}
 }
 
 // apiAdapter routes the frozen API methods to the user's implementation.
-// Methods added to the generated interface later fall through to the real service.
+// The embedded interface is nil and only satisfies openapi.FingerprintAPI. Client methods for
+// operations added later must not reach it, so a client the user built as a fake never calls the API.
 type apiAdapter struct {
 	openapi.FingerprintAPI
 	user API

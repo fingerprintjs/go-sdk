@@ -6,13 +6,12 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// The user's API has no label methods, so label requests must go to the real service.
-func TestWithFingerprintAPIFallsThroughForNewOperations(t *testing.T) {
-	c := New()
-	real := c.api.FingerprintAPI
+// The adapter must not hold the real service, so a client built as a fake can't call the API.
+func TestWithFingerprintAPIDoesNotKeepRealService(t *testing.T) {
+	c := New(WithFingerprintAPI(nil))
 
-	WithFingerprintAPI(nil)(c)
+	adapter, ok := c.api.FingerprintAPI.(apiAdapter)
 
-	req := c.api.FingerprintAPI.GetLabelSubmission("source-id")
-	require.Equal(t, real, req.ApiService)
+	require.True(t, ok)
+	require.Nil(t, adapter.FingerprintAPI)
 }
