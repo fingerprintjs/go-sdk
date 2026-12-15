@@ -2,4 +2,4 @@
 'go-sdk': patch
 ---
 
-**WithFingerprintAPI**: Freeze `fingerprint.API` to its current methods, so new endpoints no longer break custom implementations
+Custom `fingerprint.API` implementations passed to the deprecated `WithFingerprintAPI` keep compiling as new endpoints are added
