@@ -27,7 +27,7 @@ func noNetwork(t *testing.T) fingerprint.ConfigOption {
 // the deprecated WithFingerprintAPI do: building requests with ApiService set to itself.
 type customerFingerprintAPI struct{}
 
-var _ fingerprint.API = customerFingerprintAPI{}
+var _ fingerprint.API = customerFingerprintAPI{} //nolint:staticcheck // intentionally exercises the deprecated API to verify backward compatibility
 
 func (m customerFingerprintAPI) DeleteVisitorData(string) fingerprint.APIDeleteVisitorDataRequest {
 	return fingerprint.APIDeleteVisitorDataRequest{ApiService: m}

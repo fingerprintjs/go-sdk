@@ -295,7 +295,9 @@ type FingerprintAPI interface {
 type FingerprintAPIService service
 
 type ApiDeleteVisitorDataRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the DeleteVisitorData method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		DeleteVisitorDataExecute(ctx context.Context, r ApiDeleteVisitorDataRequest) (*http.Response, error)
 	}
@@ -460,7 +462,9 @@ func (a *FingerprintAPIService) DeleteVisitorDataExecute(ctx context.Context, r 
 }
 
 type ApiGetEventRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the GetEvent method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		GetEventExecute(ctx context.Context, r ApiGetEventRequest) (*Event, *http.Response, error)
 	}
@@ -657,7 +661,9 @@ func (a *FingerprintAPIService) GetEventExecute(ctx context.Context, r ApiGetEve
 }
 
 type ApiGetLabelSubmissionRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the GetLabelSubmission method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		GetLabelSubmissionExecute(ctx context.Context, r ApiGetLabelSubmissionRequest) (*LabelSubmission, *http.Response, error)
 	}
@@ -836,7 +842,9 @@ func (a *FingerprintAPIService) GetLabelSubmissionExecute(ctx context.Context, r
 }
 
 type ApiListLabelSubmissionsRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the ListLabelSubmissions method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		ListLabelSubmissionsExecute(ctx context.Context, r ApiListLabelSubmissionsRequest) (*LabelSubmissionSearch, *http.Response, error)
 	}
@@ -1023,7 +1031,9 @@ func (a *FingerprintAPIService) ListLabelSubmissionsExecute(ctx context.Context,
 }
 
 type ApiSearchEventsRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the SearchEvents method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		SearchEventsExecute(ctx context.Context, r ApiSearchEventsRequest) (*EventSearch, *http.Response, error)
 	}
@@ -1843,7 +1853,9 @@ func (a *FingerprintAPIService) SearchEventsExecute(ctx context.Context, r ApiSe
 }
 
 type ApiStartFraudLabelsUploadRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the StartFraudLabelsUpload method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		StartFraudLabelsUploadExecute(ctx context.Context, r ApiStartFraudLabelsUploadRequest) (*LabelSubmissionUploadDestination, *http.Response, error)
 	}
@@ -2028,7 +2040,9 @@ func (a *FingerprintAPIService) StartFraudLabelsUploadExecute(ctx context.Contex
 }
 
 type ApiSubmitBulkFraudLabelsRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the SubmitBulkFraudLabels method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		SubmitBulkFraudLabelsExecute(ctx context.Context, r ApiSubmitBulkFraudLabelsRequest) (*LabelSubmissionBulkResult, *http.Response, error)
 	}
@@ -2215,7 +2229,9 @@ func (a *FingerprintAPIService) SubmitBulkFraudLabelsExecute(ctx context.Context
 }
 
 type ApiSubmitEventFraudLabelsRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the SubmitEventFraudLabels method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		SubmitEventFraudLabelsExecute(ctx context.Context, r ApiSubmitEventFraudLabelsRequest) (*LabelSubmissionEventResult, *http.Response, error)
 	}
@@ -2405,7 +2421,9 @@ func (a *FingerprintAPIService) SubmitEventFraudLabelsExecute(ctx context.Contex
 }
 
 type ApiUpdateEventRequest struct {
-	// Only this operation's Execute method is required, so new operations don't break custom implementations.
+	// The service used to execute the request. Set by the UpdateEvent method on FingerprintAPIService.
+	//
+	// Deprecated: Will be removed from the public API in the next major version. Use ClientInterface instead to mock calls to the Server API.
 	ApiService interface {
 		UpdateEventExecute(ctx context.Context, r ApiUpdateEventRequest) (*http.Response, error)
 	}
