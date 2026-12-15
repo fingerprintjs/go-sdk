@@ -2,4 +2,4 @@
 'go-sdk': patch
 ---
 
-Custom `fingerprint.API` implementations passed to the deprecated `WithFingerprintAPI` keep compiling as new endpoints are added
+`fingerprint.API` no longer grows when endpoints are added, so custom implementations passed to `WithFingerprintAPI` keep compiling
