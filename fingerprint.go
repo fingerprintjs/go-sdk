@@ -200,3 +200,20 @@ func (c *Client) DeleteVisitorData(ctx context.Context, visitorID string) (*http
 	ctx = c.withAPIKey(ctx)
 	return c.api.FingerprintAPI.DeleteVisitorData(visitorID).Execute(ctx)
 }
+
+// LabelsClient holds the label methods. WithClientInterface implementations can add them to mock label calls.
+type LabelsClient interface {
+	GetLabelSubmission(ctx context.Context, sourceID string) (*LabelSubmission, *http.Response, error)
+}
+
+var _ LabelsClient = (*Client)(nil)
+
+func (c *Client) GetLabelSubmission(ctx context.Context, sourceID string) (*LabelSubmission, *http.Response, error) {
+	if m, ok := c.clientInterface.(LabelsClient); ok {
+		return m.GetLabelSubmission(ctx, sourceID)
+	}
+
+	ctx = c.withRegion(ctx)
+	ctx = c.withAPIKey(ctx)
+	return c.api.FingerprintAPI.GetLabelSubmission(sourceID).Execute(ctx)
+}

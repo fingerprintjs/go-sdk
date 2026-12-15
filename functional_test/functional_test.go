@@ -175,6 +175,18 @@ func TestMockClientInterface(t *testing.T) {
 		require.Nil(t, err)
 		require.Equal(t, 200, httpResp.StatusCode)
 	})
+
+	t.Run("GetLabelSubmission", func(t *testing.T) {
+		result, httpResp, err := client.GetLabelSubmission(context.Background(), "test-source-id")
+		require.Nil(t, err)
+		require.Equal(t, "test-source-id", result.SourceID)
+		require.Equal(t, 200, httpResp.StatusCode)
+	})
+}
+
+// GetLabelSubmission makes mockClientInterface a fingerprint.LabelsClient.
+func (m *mockClientInterface) GetLabelSubmission(ctx context.Context, sourceID string) (*fingerprint.LabelSubmission, *http.Response, error) {
+	return &fingerprint.LabelSubmission{SourceID: sourceID}, &http.Response{StatusCode: 200}, nil
 }
 
 type MockFingerprintAPI struct {

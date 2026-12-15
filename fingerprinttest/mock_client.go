@@ -29,6 +29,15 @@ func NewMockClient(t interface {
 
 // compile-time check that MockClient satisfies fingerprint.ClientInterface
 var _ fingerprint.ClientInterface = (*MockClient)(nil)
+var _ fingerprint.LabelsClient = (*MockClient)(nil)
+
+// GetLabelSubmission implements fingerprint.LabelsClient.
+func (m *MockClient) GetLabelSubmission(ctx context.Context, sourceID string) (*fingerprint.LabelSubmission, *http.Response, error) {
+	args := m.Called(ctx, sourceID)
+	result := args.Get(0).(*fingerprint.LabelSubmission)
+	resp := args.Get(1).(*http.Response)
+	return result, resp, args.Error(2)
+}
 
 // GetEvent implements fingerprint.ClientInterface.
 func (m *MockClient) GetEvent(ctx context.Context, eventID string, opts ...fingerprint.GetEventOption) (*fingerprint.Event, *http.Response, error) {

@@ -55,8 +55,17 @@ func (c clientInterfaceImpl) DeleteVisitorData(ctx context.Context, visitorId st
 	return nil, nil
 }
 
+type myMockWithLabels struct {
+	clientInterfaceImpl
+}
+
+// Adding this is enough. The Client sees it and calls it.
+func (m *myMockWithLabels) GetLabelSubmission(ctx context.Context, id string) (*fingerprint.LabelSubmission, *http.Response, error) {
+	return &fingerprint.LabelSubmission{SourceID: id}, &http.Response{StatusCode: 200}, nil
+}
+
 func ExampleWithClientInterface() {
-	_ = fingerprint.New(fingerprint.WithClientInterface(clientInterfaceImpl{}))
+	_ = fingerprint.New(fingerprint.WithClientInterface(&myMockWithLabels{}))
 }
 
 type FingerprintApiImpl struct{}
