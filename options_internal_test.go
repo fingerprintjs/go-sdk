@@ -1,6 +1,7 @@
 package fingerprint
 
 import (
+	"context"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -14,4 +15,13 @@ func TestWithFingerprintAPIDoesNotKeepRealService(t *testing.T) {
 
 	require.True(t, ok)
 	require.Nil(t, adapter.FingerprintAPI)
+}
+
+// Label methods return ErrNotImplemented on a WithFingerprintAPI client instead of calling the API.
+func TestWithFingerprintAPIReturnsErrNotImplementedForNewOperations(t *testing.T) {
+	c := New(WithFingerprintAPI(nil))
+
+	_, _, err := c.GetLabelSubmission(context.Background(), "source-id")
+
+	require.ErrorIs(t, err, ErrNotImplemented)
 }
