@@ -94,8 +94,7 @@ func TestMockClientLabelMethods(t *testing.T) {
 	})
 }
 
-// TestMockClientNilReturns checks that a mock set up with .Return(nil, ..., err) returns the error
-// instead of panicking.
+// TestMockClientNilReturns checks that a mock set up with .Return(nil, ..., err) returns the error.
 func TestMockClientNilReturns(t *testing.T) {
 	ctx := context.Background()
 	wantErr := errors.New("mock error")

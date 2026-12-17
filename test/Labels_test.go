@@ -16,8 +16,8 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// customerClientInterface implements only the ClientInterface methods, like mocks written for
-// v8.10 and earlier.
+// customerClientInterface implements only ClientInterface, like a customer mock written before
+// the label methods were added.
 type customerClientInterface struct{}
 
 func (customerClientInterface) GetEvent(context.Context, string, ...fingerprint.GetEventOption) (*fingerprint.Event, *http.Response, error) {

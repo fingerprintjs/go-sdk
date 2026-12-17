@@ -63,7 +63,8 @@ Don't add methods to `ClientInterface` or `fingerprint.API`. Customer code that 
 1. Regenerate the code (see above). The new operation is added to the internal `FingerprintAPI`.
 2. Add the method to `Client` and to an interface for its group of endpoints, like `LabelsClient` in [labels.go](labels.go). Handle custom implementations the same way `labelsClient` does.
 3. Only add methods to that interface before its first stable release. After that, start a new interface.
-4. Add the method and a `Set...Response` helper to `fingerprinttest.MockClient`, then release `fingerprinttest` (see [Publishing `fingerprinttest`](#publishing-fingerprinttest)).
+4. Add a row to the endpoint table in `template/README.mustache`, then regenerate `README.md`. Add any example files your tests use to `bin/sync.sh`.
+5. Add the method and a `Set...Response` helper to `fingerprinttest.MockClient`, then release `fingerprinttest` (see [Publishing `fingerprinttest`](#publishing-fingerprinttest)).
 
 ### Configuration
 

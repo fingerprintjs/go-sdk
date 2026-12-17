@@ -60,8 +60,6 @@ Each method on `ClientInterface` and `LabelsClient` has a corresponding setter t
 | `SetListLabelSubmissionsResponse(result, resp, err)` | `ListLabelSubmissions` |
 | `SetGetLabelSubmissionResponse(result, resp, err)` | `GetLabelSubmission` |
 
-Label methods return the result only on success. To mock a rejected submission, pass an error.
-
 ### Example: assert a method is called exactly once
 
 ```go
