@@ -55,8 +55,36 @@ func (c clientInterfaceImpl) DeleteVisitorData(ctx context.Context, visitorId st
 	return nil, nil
 }
 
+type myMockWithLabels struct {
+	clientInterfaceImpl
+}
+
+// Implement fingerprint.LabelsClient to mock label calls. This line catches a missing or mistyped
+// method at compile time.
+var _ fingerprint.LabelsClient = (*myMockWithLabels)(nil)
+
+func (m *myMockWithLabels) GetLabelSubmission(ctx context.Context, id string) (*fingerprint.LabelSubmission, *http.Response, error) {
+	return &fingerprint.LabelSubmission{SourceID: id}, &http.Response{StatusCode: 200}, nil
+}
+
+func (m *myMockWithLabels) SubmitEventFraudLabels(ctx context.Context, req fingerprint.LabelSubmissionEventRequest) (*fingerprint.LabelSubmissionEventResult, *http.Response, error) {
+	return &fingerprint.LabelSubmissionEventResult{EventID: req.EventID}, &http.Response{StatusCode: 200}, nil
+}
+
+func (m *myMockWithLabels) SubmitBulkFraudLabels(ctx context.Context, req fingerprint.LabelSubmissionBulkRequest) (*fingerprint.LabelSubmissionBulkResult, *http.Response, error) {
+	return &fingerprint.LabelSubmissionBulkResult{}, &http.Response{StatusCode: 202}, nil
+}
+
+func (m *myMockWithLabels) StartFraudLabelsUpload(ctx context.Context, req fingerprint.LabelSubmissionUploadRequest) (*fingerprint.LabelSubmissionUploadDestination, *http.Response, error) {
+	return &fingerprint.LabelSubmissionUploadDestination{}, &http.Response{StatusCode: 200}, nil
+}
+
+func (m *myMockWithLabels) ListLabelSubmissions(ctx context.Context, req fingerprint.ListLabelSubmissionsRequest) (*fingerprint.LabelSubmissionSearch, *http.Response, error) {
+	return &fingerprint.LabelSubmissionSearch{}, &http.Response{StatusCode: 200}, nil
+}
+
 func ExampleWithClientInterface() {
-	_ = fingerprint.New(fingerprint.WithClientInterface(clientInterfaceImpl{}))
+	_ = fingerprint.New(fingerprint.WithClientInterface(&myMockWithLabels{}))
 }
 
 type FingerprintApiImpl struct{}
