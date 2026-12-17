@@ -2,12 +2,14 @@ package fingerprinttest_test
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"testing"
 
 	"github.com/fingerprintjs/go-sdk/fingerprinttest"
 	fingerprint "github.com/fingerprintjs/go-sdk/v8"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 )
 
@@ -90,4 +92,66 @@ func TestMockClientLabelMethods(t *testing.T) {
 		assert.Nil(t, got)
 		assert.Nil(t, gotResp)
 	})
+}
+
+// TestMockClientNilReturns checks that a mock set up with .Return(nil, ..., err) returns the error
+// instead of panicking.
+func TestMockClientNilReturns(t *testing.T) {
+	ctx := context.Background()
+	wantErr := errors.New("mock error")
+
+	tests := []struct {
+		method string
+		args   []interface{}
+		ret    []interface{}
+		call   func(m *fingerprinttest.MockClient) error
+	}{
+		{"GetEvent", []interface{}{mock.Anything, mock.Anything, mock.Anything}, []interface{}{nil, nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, _, err := m.GetEvent(ctx, "event-id")
+			return err
+		}},
+		{"SearchEvents", []interface{}{mock.Anything, mock.Anything}, []interface{}{nil, nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, _, err := m.SearchEvents(ctx, fingerprint.SearchEventRequest{})
+			return err
+		}},
+		{"UpdateEvent", []interface{}{mock.Anything, mock.Anything, mock.Anything}, []interface{}{nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, err := m.UpdateEvent(ctx, "event-id", fingerprint.EventUpdate{})
+			return err
+		}},
+		{"DeleteVisitorData", []interface{}{mock.Anything, mock.Anything}, []interface{}{nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, err := m.DeleteVisitorData(ctx, "visitor-id")
+			return err
+		}},
+		{"GetLabelSubmission", []interface{}{mock.Anything, mock.Anything}, []interface{}{nil, nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, _, err := m.GetLabelSubmission(ctx, "source-id")
+			return err
+		}},
+		{"SubmitEventFraudLabels", []interface{}{mock.Anything, mock.Anything}, []interface{}{nil, nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, _, err := m.SubmitEventFraudLabels(ctx, fingerprint.LabelSubmissionEventRequest{})
+			return err
+		}},
+		{"SubmitBulkFraudLabels", []interface{}{mock.Anything, mock.Anything}, []interface{}{nil, nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, _, err := m.SubmitBulkFraudLabels(ctx, fingerprint.LabelSubmissionBulkRequest{})
+			return err
+		}},
+		{"StartFraudLabelsUpload", []interface{}{mock.Anything, mock.Anything}, []interface{}{nil, nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, _, err := m.StartFraudLabelsUpload(ctx, fingerprint.LabelSubmissionUploadRequest{})
+			return err
+		}},
+		{"ListLabelSubmissions", []interface{}{mock.Anything, mock.Anything}, []interface{}{nil, nil, wantErr}, func(m *fingerprinttest.MockClient) error {
+			_, _, err := m.ListLabelSubmissions(ctx, fingerprint.ListLabelSubmissionsRequest{})
+			return err
+		}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.method, func(t *testing.T) {
+			m := fingerprinttest.NewMockClient(t)
+			m.On(tt.method, tt.args...).Return(tt.ret...)
+
+			assert.NotPanics(t, func() {
+				assert.Equal(t, wantErr, tt.call(m))
+			})
+		})
+	}
 }
