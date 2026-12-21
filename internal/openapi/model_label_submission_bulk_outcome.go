@@ -15,19 +15,17 @@ import (
 	"encoding/json"
 )
 
-// LabelSubmissionBulkOutcome The status of the submission: * `queued` - Passed structural and semantic validation and has been queued for asynchronous processing. * `rejected` - Failed validation. Nothing in the submission was queued or processed. See `errors`.
+// LabelSubmissionBulkOutcome The status of the submission: * `queued` - Passed structural and semantic validation and has been queued for asynchronous processing.
 type LabelSubmissionBulkOutcome string
 
 // List of LabelSubmissionBulkOutcome
 const (
-	LabelSubmissionBulkOutcomeQueued   LabelSubmissionBulkOutcome = "queued"
-	LabelSubmissionBulkOutcomeRejected LabelSubmissionBulkOutcome = "rejected"
+	LabelSubmissionBulkOutcomeQueued LabelSubmissionBulkOutcome = "queued"
 )
 
 // All allowed values of LabelSubmissionBulkOutcome enum
 var AllowedLabelSubmissionBulkOutcomeEnumValues = []LabelSubmissionBulkOutcome{
 	LabelSubmissionBulkOutcomeQueued,
-	LabelSubmissionBulkOutcomeRejected,
 }
 
 func (v *LabelSubmissionBulkOutcome) UnmarshalJSON(src []byte) error {

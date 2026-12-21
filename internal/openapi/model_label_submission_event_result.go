@@ -26,10 +26,8 @@ type LabelSubmissionEventResult struct {
 	// How the labels were submitted. Always `server_api` for `POST /labels`. See `source_type` on `GET /label-submissions/{source_id}` for every value.
 	SourceType string `json:"source_type"`
 	// The event ID that was labelled.
-	EventID string                      `json:"event_id"`
-	Status  LabelSubmissionEventOutcome `json:"status"`
-	// The reasons the labels were rejected. Omitted unless `status` is `rejected`.
-	Errors               []LabelSubmissionError `json:"errors,omitempty"`
+	EventID              string                      `json:"event_id"`
+	Status               LabelSubmissionEventOutcome `json:"status"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,9 +47,6 @@ func (o LabelSubmissionEventResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["source_type"] = o.SourceType
 	toSerialize["event_id"] = o.EventID
 	toSerialize["status"] = o.Status
-	if !IsNil(o.Errors) {
-		toSerialize["errors"] = o.Errors
-	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -102,7 +97,6 @@ func (o *LabelSubmissionEventResult) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "source_type")
 		delete(additionalProperties, "event_id")
 		delete(additionalProperties, "status")
-		delete(additionalProperties, "errors")
 		o.AdditionalProperties = additionalProperties
 	}
 

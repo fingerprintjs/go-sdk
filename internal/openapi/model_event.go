@@ -123,8 +123,9 @@ type Event struct {
 	// Local timezone which is used in timezone_mismatch method.
 	VPNOriginTimezone *string `json:"vpn_origin_timezone,omitempty"`
 	// Country of the request (Android SDK version >= 2.4.0, iOS SDK version >= 2.9.0, JavaScript agent >= 3.12.9 / 4.0.2), ISO 3166 format or unknown.
-	VPNOriginCountry *string     `json:"vpn_origin_country,omitempty"`
-	VPNMethods       *VPNMethods `json:"vpn_methods,omitempty"`
+	VPNOriginCountry           *string                     `json:"vpn_origin_country,omitempty"`
+	VpnOriginCountryConfidence *VpnOriginCountryConfidence `json:"vpn_origin_country_confidence,omitempty"`
+	VPNMethods                 *VPNMethods                 `json:"vpn_methods,omitempty"`
 	// Flag indicating if the request came from a high-activity visitor.
 	HighActivityDevice *bool `json:"high_activity_device,omitempty"`
 	// `true` if the device is considered rare based on its combination of hardware and software attributes.  A device is classified as rare if it falls within the top 99.9 percentile (lowest-frequency segment) of observed traffic,  or if its configuration has not been previously seen (`not_seen`). > This Smart Signal is currently in beta and only available to select customers. If you are interested, please [contact our support team](https://fingerprint.com/support/).
@@ -327,6 +328,9 @@ func (o Event) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.VPNOriginCountry) {
 		toSerialize["vpn_origin_country"] = o.VPNOriginCountry
 	}
+	if !IsNil(o.VpnOriginCountryConfidence) {
+		toSerialize["vpn_origin_country_confidence"] = o.VpnOriginCountryConfidence
+	}
 	if !IsNil(o.VPNMethods) {
 		toSerialize["vpn_methods"] = o.VPNMethods
 	}
@@ -450,6 +454,7 @@ func (o *Event) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "vpn_ml_score")
 		delete(additionalProperties, "vpn_origin_timezone")
 		delete(additionalProperties, "vpn_origin_country")
+		delete(additionalProperties, "vpn_origin_country_confidence")
 		delete(additionalProperties, "vpn_methods")
 		delete(additionalProperties, "high_activity_device")
 		delete(additionalProperties, "rare_device")

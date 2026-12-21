@@ -89,6 +89,7 @@ const (
 	ErrorCodeServiceUnavailable      = openapi.ErrorCodeServiceUnavailable
 	ErrorCodeRulesetNotFound         = openapi.ErrorCodeRulesetNotFound
 	ErrorCodeLabelSubmissionNotFound = openapi.ErrorCodeLabelSubmissionNotFound
+	ErrorCodeLabelSubmissionRejected = openapi.ErrorCodeLabelSubmissionRejected
 )
 
 type ErrorResponse = openapi.ErrorResponse
@@ -128,8 +129,7 @@ type LabelSubmissionBulkEvent = openapi.LabelSubmissionBulkEvent
 type LabelSubmissionBulkOutcome = openapi.LabelSubmissionBulkOutcome
 
 const (
-	LabelSubmissionBulkOutcomeQueued   = openapi.LabelSubmissionBulkOutcomeQueued
-	LabelSubmissionBulkOutcomeRejected = openapi.LabelSubmissionBulkOutcomeRejected
+	LabelSubmissionBulkOutcomeQueued = openapi.LabelSubmissionBulkOutcomeQueued
 )
 
 type LabelSubmissionBulkRequest = openapi.LabelSubmissionBulkRequest
@@ -140,12 +140,12 @@ type LabelSubmissionEventOutcome = openapi.LabelSubmissionEventOutcome
 const (
 	LabelSubmissionEventOutcomeApplied   = openapi.LabelSubmissionEventOutcomeApplied
 	LabelSubmissionEventOutcomeUnchanged = openapi.LabelSubmissionEventOutcomeUnchanged
-	LabelSubmissionEventOutcomeRejected  = openapi.LabelSubmissionEventOutcomeRejected
 )
 
 type LabelSubmissionEventRequest = openapi.LabelSubmissionEventRequest
 type LabelSubmissionEventResult = openapi.LabelSubmissionEventResult
 type LabelSubmissionLabel = openapi.LabelSubmissionLabel
+type LabelSubmissionRejectedError = openapi.LabelSubmissionRejectedError
 type LabelSubmissionSearch = openapi.LabelSubmissionSearch
 type LabelSubmissionStatus = openapi.LabelSubmissionStatus
 
@@ -154,6 +154,7 @@ const (
 	LabelSubmissionStatusRunning   = openapi.LabelSubmissionStatusRunning
 	LabelSubmissionStatusCompleted = openapi.LabelSubmissionStatusCompleted
 	LabelSubmissionStatusFailed    = openapi.LabelSubmissionStatusFailed
+	LabelSubmissionStatusExpired   = openapi.LabelSubmissionStatusExpired
 )
 
 type LabelSubmissionUploadDestination = openapi.LabelSubmissionUploadDestination
@@ -271,5 +272,13 @@ const (
 type VPNMethods = openapi.VPNMethods
 type Velocity = openapi.Velocity
 type VelocityData = openapi.VelocityData
+type VpnOriginCountryConfidence = openapi.VpnOriginCountryConfidence
+
+const (
+	VpnOriginCountryConfidenceLow    = openapi.VpnOriginCountryConfidenceLow
+	VpnOriginCountryConfidenceMedium = openapi.VpnOriginCountryConfidenceMedium
+	VpnOriginCountryConfidenceHigh   = openapi.VpnOriginCountryConfidenceHigh
+)
+
 type WebGlBasics = openapi.WebGlBasics
 type WebGlExtensions = openapi.WebGlExtensions

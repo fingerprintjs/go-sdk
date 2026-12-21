@@ -26,7 +26,7 @@ type LabelSubmissionBulkResult struct {
 	// How the labels were submitted. Always `server_api` for `POST /labels/bulk`. See `source_type` on `GET /label-submissions/{source_id}` for every value.
 	SourceType string                     `json:"source_type"`
 	Status     LabelSubmissionBulkOutcome `json:"status"`
-	// Map of Event IDs to the reasons they were rejected. Omitted when `status` is `queued`.
+	// Map of event IDs to the reasons they were rejected.
 	Errors               map[string][]LabelSubmissionError `json:"errors,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
