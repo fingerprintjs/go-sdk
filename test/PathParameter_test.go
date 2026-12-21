@@ -58,6 +58,17 @@ func pathParameterEndpoints() []pathParameterEndpoint {
 				return err
 			},
 		},
+		{
+			Name:     "GetLabelSubmission",
+			Param:    "sourceID",
+			Prefix:   "/label-submissions/",
+			Response: GetMockResponse[fingerprint.LabelSubmission]("mocks/labels/label_submission_200.json"),
+			Call: func(client *fingerprint.Client, id string) error {
+				_, _, err := client.GetLabelSubmission(context.Background(), id)
+
+				return err
+			},
+		},
 	}
 }
 

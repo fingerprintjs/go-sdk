@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"time"
 
 	fingerprint "github.com/fingerprintjs/go-sdk/v8"
 )
@@ -254,5 +255,63 @@ func ExampleClient_DeleteVisitorData() {
 		}
 	} else {
 		fmt.Printf("other error occurred: %v\n", err.Error())
+	}
+}
+
+func ExampleClient_SubmitEventFraudLabels() {
+	client := fingerprint.New(fingerprint.WithAPIKey("SECRET_API_KEY"))
+
+	req := fingerprint.LabelSubmissionEventRequest{
+		EventID: "eventID_example",
+		Labels: []fingerprint.LabelSubmissionLabel{
+			{Label: "non_fraud", State: true},
+		},
+	}
+
+	result, _, err := client.SubmitEventFraudLabels(context.TODO(), req)
+	if err != nil {
+		if errResp, ok := fingerprint.AsErrorResponse(err); ok {
+			fmt.Printf("error: %s: %s\n", errResp.Error.Code, errResp.Error.Message)
+		} else {
+			fmt.Printf("other error occurred: %v\n", err)
+		}
+		return
+	}
+
+	fmt.Printf("labels for event %s: %s\n", result.EventID, result.Status)
+}
+
+func ExampleClient_SubmitBulkFraudLabels() {
+	client := fingerprint.New(fingerprint.WithAPIKey("SECRET_API_KEY"))
+
+	req := fingerprint.LabelSubmissionBulkRequest{
+		Events: []fingerprint.LabelSubmissionBulkEvent{
+			{
+				EventID: "eventID_example",
+				Labels: []fingerprint.LabelSubmissionLabel{
+					{Label: "non_fraud", State: true},
+				},
+			},
+		},
+	}
+
+	result, _, err := client.SubmitBulkFraudLabels(context.TODO(), req)
+	if err != nil {
+		fmt.Printf("error: %v\n", err)
+		return
+	}
+
+	// The labels are processed in the background. Check on the submission until it's finished.
+	for {
+		submission, _, err := client.GetLabelSubmission(context.TODO(), result.SourceID)
+		if err != nil {
+			fmt.Printf("error: %v\n", err)
+			return
+		}
+		if submission.Status != fingerprint.LabelSubmissionStatusQueued && submission.Status != fingerprint.LabelSubmissionStatusRunning {
+			fmt.Printf("submission %s: %s\n", submission.SourceID, submission.Status)
+			return
+		}
+		time.Sleep(5 * time.Second)
 	}
 }

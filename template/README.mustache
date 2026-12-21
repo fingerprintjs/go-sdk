@@ -250,7 +250,7 @@ To learn more, refer to example located in [example/webhookSignature/main.go](ex
 
 ## Testing
 
-The [`fingerprinttest`](https://pkg.go.dev/{{gitHost}}/{{gitUserId}}/go-sdk/fingerprinttest) package provides a pre-built mock for `ClientInterface` so you can test code that depends on the Fingerprint SDK without making real API calls.
+The [`fingerprinttest`](https://pkg.go.dev/{{gitHost}}/{{gitUserId}}/go-sdk/fingerprinttest) package provides a pre-built mock for `ClientInterface` and `LabelsClient` so you can test code that depends on the Fingerprint SDK without making real API calls.
 
 ```shell
 go get "{{gitHost}}/{{gitUserId}}/go-sdk/fingerprinttest"
@@ -268,6 +268,11 @@ Class | Method | HTTP request | Description
 *FingerprintAPI* | [**SearchEvents**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.SearchEvents) | **Get** /events | Search events
 *FingerprintAPI* | [**UpdateEvent**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.UpdateEvent) | **Patch** /events/{event_id} | Update an event
 *FingerprintAPI* | [**DeleteVisitorData**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.DeleteVisitorData) | **Delete** /visitors/{visitor_id} | Delete data by visitor ID
+*FingerprintAPI* | [**SubmitEventFraudLabels**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.SubmitEventFraudLabels) | **Post** /labels | Submit Fraud Labels for an event
+*FingerprintAPI* | [**SubmitBulkFraudLabels**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.SubmitBulkFraudLabels) | **Post** /labels/bulk | Submit a batch of Fraud Labels
+*FingerprintAPI* | [**StartFraudLabelsUpload**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.StartFraudLabelsUpload) | **Post** /labels/upload | Start a Fraud Labels upload
+*FingerprintAPI* | [**ListLabelSubmissions**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.ListLabelSubmissions) | **Get** /label-submissions | List label submissions
+*FingerprintAPI* | [**GetLabelSubmission**](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#Client.GetLabelSubmission) | **Get** /label-submissions/{source_id} | Get a label submission
 
 ## Documentation For Models
 

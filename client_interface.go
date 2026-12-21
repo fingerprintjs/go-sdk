@@ -7,6 +7,9 @@ import (
 
 // ClientInterface defines the contract for interacting with the Fingerprint API.
 // Use WithClientInterface to inject a custom implementation.
+//
+// New endpoints are not added to this interface. Their methods go in separate interfaces, such as
+// [LabelsClient], that your implementation can also implement.
 type ClientInterface interface {
 	GetEvent(ctx context.Context, eventID string, opts ...GetEventOption) (*Event, *http.Response, error)
 	SearchEvents(ctx context.Context, req SearchEventRequest) (*EventSearch, *http.Response, error)

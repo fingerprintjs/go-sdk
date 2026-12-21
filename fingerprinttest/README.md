@@ -1,6 +1,6 @@
 # fingerprinttest
 
-`fingerprinttest` provides a pre-built [testify/mock](https://pkg.go.dev/github.com/stretchr/testify/mock)-based mock for [`fingerprint.ClientInterface`](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#ClientInterface). Use it to test code that depends on the Fingerprint SDK without making real API calls. No mock generation or boilerplate required.
+`fingerprinttest` provides a pre-built [testify/mock](https://pkg.go.dev/github.com/stretchr/testify/mock)-based mock for [`fingerprint.ClientInterface`](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#ClientInterface) and [`fingerprint.LabelsClient`](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/v8#LabelsClient). Use it to test code that depends on the Fingerprint SDK without making real API calls. No mock generation or boilerplate required.
 
 ## Installation
 
@@ -46,7 +46,7 @@ Creates a `MockClient` and registers cleanup to assert all expected calls were m
 
 ### Response setters
 
-Each method on `ClientInterface` has a corresponding setter that configures the mock's return values. All setters return `*mock.Call` for optional chaining (`.Once()`, `.Times(n)`, `.Maybe()`, etc.).
+Each method on `ClientInterface` and `LabelsClient` has a corresponding setter that configures the mock's return values. All setters return `*mock.Call` for optional chaining (`.Once()`, `.Times(n)`, `.Maybe()`, etc.).
 
 | Setter | Configures |
 |--------|------------|
@@ -54,6 +54,11 @@ Each method on `ClientInterface` has a corresponding setter that configures the 
 | `SetSearchEventsResponse(result, resp, err)` | `SearchEvents` |
 | `SetUpdateEventResponse(resp, err)` | `UpdateEvent` |
 | `SetDeleteVisitorDataResponse(resp, err)` | `DeleteVisitorData` |
+| `SetSubmitEventFraudLabelsResponse(result, resp, err)` | `SubmitEventFraudLabels` |
+| `SetSubmitBulkFraudLabelsResponse(result, resp, err)` | `SubmitBulkFraudLabels` |
+| `SetStartFraudLabelsUploadResponse(result, resp, err)` | `StartFraudLabelsUpload` |
+| `SetListLabelSubmissionsResponse(result, resp, err)` | `ListLabelSubmissions` |
+| `SetGetLabelSubmissionResponse(result, resp, err)` | `GetLabelSubmission` |
 
 ### Example: assert a method is called exactly once
 

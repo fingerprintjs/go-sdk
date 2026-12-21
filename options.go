@@ -63,8 +63,8 @@ func WithFingerprintAPI(fingerprintAPI API) ConfigOption {
 }
 
 // apiAdapter routes the frozen API methods to the user's implementation.
-// The embedded interface is nil and only satisfies openapi.FingerprintAPI. Client methods for
-// operations added later must not reach it, so a client the user built as a fake never calls the API.
+// The embedded interface is nil. Client methods for newer endpoints return ErrNotImplemented
+// before reaching it.
 type apiAdapter struct {
 	openapi.FingerprintAPI
 	user API

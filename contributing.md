@@ -56,6 +56,18 @@ The generator version is pinned as a Docker image tag in [bin/openapi-codegen-do
 
 Files in [template](./template) are copies of the upstream [Go generator templates](https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator/src/main/resources/go), each with local Fingerprint-specific changes on top. When bumping the engine version, diff each template against the upstream template at the new tag and reconcile the upstream changes with our own, the same way you'd resolve a merge conflict. Bump the engine and update the templates in the same change. Using an old template with a new engine, or the other way around, can break code generation without throwing an obvious error.
 
+### Adding an API operation
+
+Don't add methods to `ClientInterface` or `fingerprint.API`. Customer code that implements them would stop compiling. Instead, follow these steps. [labels.go](labels.go) is an example of all of them.
+
+1. Regenerate the code (see above). The new operation is added to the internal `FingerprintAPI`.
+2. Add the method to `Client` and to an interface for its group of endpoints. Only add methods to that interface before its first stable release. After that, start a new interface.
+3. In the method, check for a custom client first, then call `withRegion`, `withAPIKey` and the generated method. Keep the doc comment to one line and link to the generated docs: `See [openapi.FingerprintAPI.OperationName] for details.`
+4. If the operation takes query parameters, add a type alias for its request and a `New...Request` function.
+5. Add tests in `test/` and an `ExampleClient_...` function in `fingerprint_test.go`. Add any example files your tests use to `bin/sync.sh`.
+6. Add a row to the endpoint table in `template/README.mustache`, then regenerate `README.md`.
+7. Add the method and a `Set...Response` helper to `fingerprinttest.MockClient`, then release `fingerprinttest` (see [Publishing `fingerprinttest`](#publishing-fingerprinttest)).
+
 ### Configuration
 
 Project configuration like `version` can be found in the [package.json](package.json) file.
@@ -134,7 +146,7 @@ If a PR has several user-facing changes, add one changeset for each. When severa
 
 [fingerprinttest](./fingerprinttest) is its own Go module (separate `go.mod`), so consumers don't have to pull in `testify/mock` unless they actually use `MockClient`. It's versioned independently of the main SDK and isn't wired into the changesets release automation yet, so releasing it currently takes a few manual steps.
 
-Release a new version of `fingerprinttest` whenever `fingerprinttest/mock_client.go` changes. This usually happens because `fingerprint.ClientInterface` gained or changed a method and `MockClient` needs to be updated to match. Since `fingerprinttest/go.mod` references a published go-sdk version, only do this after the corresponding go-sdk release has gone out:
+Release a new version of `fingerprinttest` whenever `fingerprinttest/mock_client.go` changes. This usually happens because the SDK gained an operation and `MockClient` needs to be updated to match (see [Adding an API operation](#adding-an-api-operation)). Since `fingerprinttest/go.mod` references a published go-sdk version, only do this after the corresponding go-sdk release has gone out:
 
 1. Wait for (or merge) the `automated`-labeled PR that [`bump-internal-sdk-requires.yml`](./.github/workflows/bump-internal-sdk-requires.yml) opens after each go-sdk release. It bumps the `github.com/fingerprintjs/go-sdk/v8` requirement in `fingerprinttest/go.mod`, along with the other workspace modules. If it hasn't run yet, trigger it manually via that workflow's `workflow_dispatch` input.
 2. Add an entry to [fingerprinttest/CHANGELOG.md](./fingerprinttest/CHANGELOG.md) describing the change and bump the version header (following semver).
