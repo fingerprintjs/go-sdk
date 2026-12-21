@@ -65,8 +65,9 @@ func (c *Client) GetLabelSubmission(ctx context.Context, sourceID string) (*Labe
 	return c.api.FingerprintAPI.GetLabelSubmission(sourceID).Execute(ctx)
 }
 
-// SubmitEventFraudLabels submits fraud labels for a single event. A 422 returns an error that
-// [AsLabelSubmissionRejectedError] reads. See [openapi.FingerprintAPI.SubmitEventFraudLabels] for details.
+// SubmitEventFraudLabels submits fraud labels for a single event. A 422 returns an error with a
+// [LabelSubmissionRejectedError], which [AsLabelSubmissionRejectedError] reads. See
+// [openapi.FingerprintAPI.SubmitEventFraudLabels] for details.
 func (c *Client) SubmitEventFraudLabels(ctx context.Context, req LabelSubmissionEventRequest) (*LabelSubmissionEventResult, *http.Response, error) {
 	m, err := c.labelsClient("SubmitEventFraudLabels")
 	if err != nil {
@@ -82,8 +83,8 @@ func (c *Client) SubmitEventFraudLabels(ctx context.Context, req LabelSubmission
 }
 
 // SubmitBulkFraudLabels submits fraud labels for a batch of events. Check on the submission with
-// [Client.GetLabelSubmission]. A 422 returns an error that [AsLabelSubmissionRejectedError] reads.
-// See [openapi.FingerprintAPI.SubmitBulkFraudLabels] for details.
+// [Client.GetLabelSubmission]. A 422 returns an error with a [LabelSubmissionRejectedError], which
+// [AsLabelSubmissionRejectedError] reads. See [openapi.FingerprintAPI.SubmitBulkFraudLabels] for details.
 func (c *Client) SubmitBulkFraudLabels(ctx context.Context, req LabelSubmissionBulkRequest) (*LabelSubmissionBulkResult, *http.Response, error) {
 	m, err := c.labelsClient("SubmitBulkFraudLabels")
 	if err != nil {
