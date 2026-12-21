@@ -23,6 +23,7 @@ curl "${CURL_OPTS[@]}" -o "$schemaDestination" "$schemaUrl"
 
 examples=(
   'events/get_event_200.json'
+  'events/get_event_ruleset_200.json'
   'events/search/get_event_search_200.json'
   'errors/400_ip_address_invalid.json'
   'errors/400_label_submission_status_invalid.json'
