@@ -58,13 +58,15 @@ Files in [template](./template) are copies of the upstream [Go generator templat
 
 ### Adding an API operation
 
-Don't add methods to `ClientInterface` or `fingerprint.API`. Customer code that implements them would stop compiling. Instead:
+Don't add methods to `ClientInterface` or `fingerprint.API`. Customer code that implements them would stop compiling. Instead, follow these steps. [labels.go](labels.go) is an example of all of them.
 
 1. Regenerate the code (see above). The new operation is added to the internal `FingerprintAPI`.
-2. Add the method to `Client` and to an interface for its group of endpoints, like `LabelsClient` in [labels.go](labels.go). Handle custom implementations the same way `labelsClient` does.
-3. Only add methods to that interface before its first stable release. After that, start a new interface.
-4. Add a row to the endpoint table in `template/README.mustache`, then regenerate `README.md`. Add any example files your tests use to `bin/sync.sh`.
-5. Add the method and a `Set...Response` helper to `fingerprinttest.MockClient`, then release `fingerprinttest` (see [Publishing `fingerprinttest`](#publishing-fingerprinttest)).
+2. Add the method to `Client` and to an interface for its group of endpoints. Only add methods to that interface before its first stable release. After that, start a new interface.
+3. In the method, check for a custom client first, then call `withRegion`, `withAPIKey` and the generated method. Keep the doc comment to one line and link to the generated docs: `See [openapi.FingerprintAPI.OperationName] for details.`
+4. If the operation takes query parameters, add a type alias for its request and a `New...Request` function.
+5. Add tests in `test/` and an `ExampleClient_...` function in `fingerprint_test.go`. Add any example files your tests use to `bin/sync.sh`.
+6. Add a row to the endpoint table in `template/README.mustache`, then regenerate `README.md`.
+7. Add the method and a `Set...Response` helper to `fingerprinttest.MockClient`, then release `fingerprinttest` (see [Publishing `fingerprinttest`](#publishing-fingerprinttest)).
 
 ### Configuration
 

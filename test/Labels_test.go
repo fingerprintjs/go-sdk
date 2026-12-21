@@ -96,6 +96,15 @@ func newLabelCalls() []labelCall {
 
 	return []labelCall{
 		{
+			name: "GetLabelSubmission",
+			req:  "source-id",
+			call: func(c *fingerprint.Client) (any, *http.Response, error) {
+				return c.GetLabelSubmission(context.Background(), "source-id")
+			},
+			sourceID:     func(r any) string { return r.(*fingerprint.LabelSubmission).SourceID },
+			mockSourceID: "source-id",
+		},
+		{
 			name: "SubmitEventFraudLabels",
 			req:  eventReq,
 			call: func(c *fingerprint.Client) (any, *http.Response, error) {
@@ -186,79 +195,6 @@ func TestLabelMethodsRouting(t *testing.T) {
 			})
 		})
 	}
-}
-
-func labelSubmissionServer(t *testing.T) *httptest.Server {
-	t.Helper()
-	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, http.MethodGet, r.Method)
-		assert.Equal(t, "/label-submissions/1786370416667.4gsLK5", r.URL.Path)
-		assertAuthorizationHeader(t, r, "api_key")
-
-		body, err := os.ReadFile("mocks/labels/label_submission_200.json")
-		require.NoError(t, err)
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(200)
-		_, _ = w.Write(body)
-	}))
-	t.Cleanup(ts.Close)
-	return ts
-}
-
-func TestGetLabelSubmission(t *testing.T) {
-	t.Run("Calls the API", func(t *testing.T) {
-		ts := labelSubmissionServer(t)
-		client := fingerprint.New(fingerprint.WithAPIKey("api_key"), fingerprint.WithBaseURL(ts.URL))
-
-		result, res, err := client.GetLabelSubmission(context.Background(), "1786370416667.4gsLK5")
-
-		require.NoError(t, err)
-		assert.Equal(t, 200, res.StatusCode)
-		assert.Equal(t, "1786370416667.4gsLK5", result.SourceID)
-	})
-
-	t.Run("ClientInterface without LabelsClient returns ErrNotImplemented without calling the API", func(t *testing.T) {
-		client := fingerprint.New(
-			fingerprint.WithAPIKey("api_key"),
-			noNetwork(t),
-			fingerprint.WithClientInterface(customerClientInterface{}),
-		)
-
-		result, res, err := client.GetLabelSubmission(context.Background(), "source-id")
-
-		assert.ErrorIs(t, err, fingerprint.ErrNotImplemented)
-		assert.Nil(t, result)
-		assert.Nil(t, res)
-	})
-
-	t.Run("ClientInterface with LabelsClient receives the call", func(t *testing.T) {
-		client := fingerprint.New(
-			fingerprint.WithAPIKey("api_key"),
-			noNetwork(t),
-			fingerprint.WithClientInterface(customerClientInterfaceWithLabels{}),
-		)
-
-		result, res, err := client.GetLabelSubmission(context.Background(), "source-id")
-
-		require.NoError(t, err)
-		assert.Equal(t, 200, res.StatusCode)
-		assert.Equal(t, "source-id", result.SourceID)
-	})
-
-	t.Run("WithFingerprintAPI returns ErrNotImplemented for label calls without calling the API", func(t *testing.T) {
-		client := fingerprint.New(
-			fingerprint.WithAPIKey("api_key"),
-			noNetwork(t),
-			//nolint:staticcheck // intentionally exercises the deprecated option to verify backward compatibility
-			fingerprint.WithFingerprintAPI(customerFingerprintAPI{}),
-		)
-
-		result, res, err := client.GetLabelSubmission(context.Background(), "source-id")
-
-		assert.ErrorIs(t, err, fingerprint.ErrNotImplemented)
-		assert.Nil(t, result)
-		assert.Nil(t, res)
-	})
 }
 
 // labelAPIServer checks the request and responds with a fixture from test/mocks. If wantBody is
@@ -418,6 +354,17 @@ func TestLabelOperationsHTTP(t *testing.T) {
 	})
 
 	t.Run("GetLabelSubmission", func(t *testing.T) {
+		t.Run("decodes the result", func(t *testing.T) {
+			ts := labelAPIServer(t, http.MethodGet, "/label-submissions/1786370416667.4gsLK5", "", 200, "mocks/labels/label_submission_200.json", nil)
+
+			result, res, err := labelAPIClient(ts).GetLabelSubmission(ctx, "1786370416667.4gsLK5")
+
+			require.NoError(t, err)
+			assert.Equal(t, 200, res.StatusCode)
+			assert.Equal(t, "1786370416667.4gsLK5", result.SourceID)
+			assert.Equal(t, fingerprint.LabelSubmissionStatusCompleted, result.Status)
+		})
+
 		t.Run("404 unwraps through AsErrorResponse", func(t *testing.T) {
 			ts := labelAPIServer(t, http.MethodGet, "/label-submissions/unknown", "", 404, "mocks/errors/404_label_submission_not_found.json", nil)
 

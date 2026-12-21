@@ -49,12 +49,8 @@ func (c *Client) labelsClient(op string) (LabelsClient, error) {
 	return nil, nil
 }
 
-// GetLabelSubmission gets a label submission by its source ID (GET /label-submissions/{source_id}).
-// Use it to check on submissions from [Client.SubmitBulkFraudLabels] and
-// [Client.StartFraudLabelsUpload].
-//
-// A submission is finished once its Status is no longer [LabelSubmissionStatusQueued] or
-// [LabelSubmissionStatusRunning].
+// GetLabelSubmission gets a label submission by its source ID. See
+// [openapi.FingerprintAPI.GetLabelSubmission] for details.
 func (c *Client) GetLabelSubmission(ctx context.Context, sourceID string) (*LabelSubmission, *http.Response, error) {
 	m, err := c.labelsClient("GetLabelSubmission")
 	if err != nil {
@@ -69,8 +65,8 @@ func (c *Client) GetLabelSubmission(ctx context.Context, sourceID string) (*Labe
 	return c.api.FingerprintAPI.GetLabelSubmission(sourceID).Execute(ctx)
 }
 
-// SubmitEventFraudLabels submits fraud labels for one event (POST /labels). The labels are applied
-// right away. If the API rejects them (HTTP 422), it returns an error and no result.
+// SubmitEventFraudLabels submits fraud labels for a single event. See
+// [openapi.FingerprintAPI.SubmitEventFraudLabels] for details.
 func (c *Client) SubmitEventFraudLabels(ctx context.Context, req LabelSubmissionEventRequest) (*LabelSubmissionEventResult, *http.Response, error) {
 	m, err := c.labelsClient("SubmitEventFraudLabels")
 	if err != nil {
@@ -85,9 +81,8 @@ func (c *Client) SubmitEventFraudLabels(ctx context.Context, req LabelSubmission
 	return c.api.FingerprintAPI.SubmitEventFraudLabels().LabelSubmissionEventRequest(req).Execute(ctx)
 }
 
-// SubmitBulkFraudLabels submits fraud labels for up to 1,000 events (POST /labels/bulk). The labels
-// are processed in the background. Check on them with [Client.GetLabelSubmission] and the returned
-// SourceID. If the API rejects the whole submission (HTTP 422), it returns an error and no result.
+// SubmitBulkFraudLabels submits fraud labels for a batch of events. Check on the submission with
+// [Client.GetLabelSubmission]. See [openapi.FingerprintAPI.SubmitBulkFraudLabels] for details.
 func (c *Client) SubmitBulkFraudLabels(ctx context.Context, req LabelSubmissionBulkRequest) (*LabelSubmissionBulkResult, *http.Response, error) {
 	m, err := c.labelsClient("SubmitBulkFraudLabels")
 	if err != nil {
@@ -102,9 +97,8 @@ func (c *Client) SubmitBulkFraudLabels(ctx context.Context, req LabelSubmissionB
 	return c.api.FingerprintAPI.SubmitBulkFraudLabels().LabelSubmissionBulkRequest(req).Execute(ctx)
 }
 
-// StartFraudLabelsUpload starts a CSV upload of fraud labels (POST /labels/upload). Upload the file
-// with a PUT request to the returned UploadURL, including the UploadHeaders. The file is processed
-// in the background. Check on it with [Client.GetLabelSubmission] and the returned SourceID.
+// StartFraudLabelsUpload starts a CSV upload of fraud labels. Check on the submission with
+// [Client.GetLabelSubmission]. See [openapi.FingerprintAPI.StartFraudLabelsUpload] for details.
 func (c *Client) StartFraudLabelsUpload(ctx context.Context, req LabelSubmissionUploadRequest) (*LabelSubmissionUploadDestination, *http.Response, error) {
 	m, err := c.labelsClient("StartFraudLabelsUpload")
 	if err != nil {
@@ -119,24 +113,17 @@ func (c *Client) StartFraudLabelsUpload(ctx context.Context, req LabelSubmission
 	return c.api.FingerprintAPI.StartFraudLabelsUpload().LabelSubmissionUploadRequest(req).Execute(ctx)
 }
 
-// ListLabelSubmissionsRequest holds the filters for [Client.ListLabelSubmissions]. Create one with
-// [NewListLabelSubmissionsRequest].
+// ListLabelSubmissionsRequest holds the filters for [Client.ListLabelSubmissions].
 type ListLabelSubmissionsRequest = openapi.ApiListLabelSubmissionsRequest
 
-// NewListLabelSubmissionsRequest creates a request for [Client.ListLabelSubmissions]. Set filters
-// with its Status, Limit and PaginationKey methods.
+// NewListLabelSubmissionsRequest creates a request for [Client.ListLabelSubmissions]. See
+// [openapi.FingerprintAPI.ListLabelSubmissions] for details.
 func NewListLabelSubmissionsRequest() ListLabelSubmissionsRequest {
 	return ListLabelSubmissionsRequest{}
 }
 
-// ListLabelSubmissions lists label submissions from [Client.SubmitBulkFraudLabels],
-// [Client.StartFraudLabelsUpload] and the Dashboard (GET /label-submissions). It doesn't include
-// submissions from [Client.SubmitEventFraudLabels].
-//
-// Listed submissions don't include Errors or SubmissionErrors, and don't have totals until they
-// finish. Use [Client.GetLabelSubmission] for those.
-//
-// To get the next page, call PaginationKey on the same request with the result's PaginationKey.
+// ListLabelSubmissions lists label submissions. To build the request, use
+// [NewListLabelSubmissionsRequest]. See [openapi.FingerprintAPI.ListLabelSubmissions] for details.
 func (c *Client) ListLabelSubmissions(ctx context.Context, req ListLabelSubmissionsRequest) (*LabelSubmissionSearch, *http.Response, error) {
 	m, err := c.labelsClient("ListLabelSubmissions")
 	if err != nil {
