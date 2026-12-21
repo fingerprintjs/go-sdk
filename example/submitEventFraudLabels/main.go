@@ -26,6 +26,15 @@ func main() {
 
 	result, httpRes, err := client.SubmitEventFraudLabels(context.Background(), req)
 	if err != nil {
+		// A 422 means the labels were not stored. The rejection lists the reasons for each event.
+		if rejection, ok := fingerprint.AsLabelSubmissionRejectedError(err); ok {
+			for eventID, reasons := range rejection.LabelSubmissionErrors {
+				for _, reason := range reasons {
+					log.Printf("Event %s: %s: %s", eventID, reason.Code, reason.Message)
+				}
+			}
+			log.Fatalf("Error: %s: %s", rejection.Error.Code, rejection.Error.Message)
+		}
 		if errResp, ok := fingerprint.AsErrorResponse(err); ok {
 			log.Fatalf("Error: %s: %s", errResp.Error.Code, errResp.Error.Message)
 		}
