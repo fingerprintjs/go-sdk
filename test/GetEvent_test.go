@@ -12,7 +12,6 @@ import (
 
 	fingerprint "github.com/fingerprintjs/go-sdk/v8"
 	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 )
 
 func TestGetEvent(t *testing.T) {
@@ -45,32 +44,6 @@ func TestGetEvent(t *testing.T) {
 		assert.Nil(t, err)
 		assert.NotNil(t, event)
 		assert.Equal(t, *event, mockResponse)
-		require.NotNil(t, event.VPNOriginCountry)
-		assert.Equal(t, "DE", *event.VPNOriginCountry)
-		require.NotNil(t, event.VpnOriginCountryConfidence)
-		assert.Equal(t, fingerprint.VpnOriginCountryConfidenceHigh, *event.VpnOriginCountryConfidence)
-	})
-
-	t.Run("Returns event with ruleset_updated_at on the rule action", func(t *testing.T) {
-		body, err := os.ReadFile("mocks/events/get_event_ruleset_200.json")
-		require.NoError(t, err)
-
-		ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			assert.Equal(t, "rs_b1k1blhqpOX3kU", r.URL.Query().Get("ruleset_id"))
-			w.Header().Set("Content-Type", "application/json")
-			_, _ = w.Write(body)
-		}))
-		defer ts.Close()
-
-		client := fingerprint.New(fingerprint.WithAPIKey("api_key"), fingerprint.WithBaseURL(ts.URL))
-		event, _, err := client.GetEvent(context.Background(), "123", fingerprint.WithRulesetID("rs_b1k1blhqpOX3kU"))
-
-		require.NoError(t, err)
-		require.NotNil(t, event.RuleAction)
-		block := event.RuleAction.EventRuleActionBlock
-		require.NotNil(t, block)
-		require.NotNil(t, block.RulesetUpdatedAt)
-		assert.Equal(t, "2026-01-01T12:30:00.123Z", *block.RulesetUpdatedAt)
 	})
 
 	t.Run("Returns event with unexpected fields", func(t *testing.T) {

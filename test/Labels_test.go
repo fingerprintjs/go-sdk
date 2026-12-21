@@ -365,21 +365,6 @@ func TestLabelOperationsHTTP(t *testing.T) {
 			assert.Equal(t, fingerprint.LabelSubmissionStatusCompleted, result.Status)
 		})
 
-		t.Run("decodes the expired status", func(t *testing.T) {
-			body := readFixture[map[string]any](t, "mocks/labels/label_submission_200.json")
-			body["status"] = "expired"
-			ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				w.Header().Set("Content-Type", "application/json")
-				_ = json.NewEncoder(w).Encode(body)
-			}))
-			t.Cleanup(ts.Close)
-
-			result, _, err := labelAPIClient(ts).GetLabelSubmission(ctx, "1786370416667.4gsLK5")
-
-			require.NoError(t, err)
-			assert.Equal(t, fingerprint.LabelSubmissionStatusExpired, result.Status)
-		})
-
 		t.Run("404 unwraps through AsErrorResponse", func(t *testing.T) {
 			ts := labelAPIServer(t, http.MethodGet, "/label-submissions/unknown", "", 404, "mocks/errors/404_label_submission_not_found.json", nil)
 

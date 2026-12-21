@@ -139,24 +139,6 @@ func main() {
 }
 ```
 
-### Fraud Labels
-If a label submission contains events that can't be labeled, the API rejects it in full: `SubmitEventFraudLabels` and `SubmitBulkFraudLabels` return an error with HTTP status 422 and a nil result, and nothing in the submission is stored or queued. `AsErrorResponse` reads the error as usual, with the code `fingerprint.ErrorCodeLabelSubmissionRejected`. `AsLabelSubmissionRejectedError` also lists the reasons for each event at fault:
-```go
-_, _, err := client.SubmitBulkFraudLabels(context.TODO(), req)
-if err != nil {
-    if rejection, ok := fingerprint.AsLabelSubmissionRejectedError(err); ok {
-        for eventID, reasons := range rejection.LabelSubmissionErrors {
-            for _, reason := range reasons {
-                log.Printf("event %s: %s: %s", eventID, reason.Code, reason.Message)
-            }
-        }
-    }
-    log.Fatal(err)
-}
-```
-
-Include the `SourceID` of a rejected submission when contacting support. The submission was not accepted, so `GetLabelSubmission` returns a 404 for it.
-
 ## Sealed results
 
 This SDK provides utility methods for decoding [sealed results](https://docs.fingerprint.com/docs/sealed-client-results).

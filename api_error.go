@@ -1,9 +1,6 @@
 package fingerprint
 
 // AsErrorResponse attempts to convert an error to an [openapi.ErrorResponse] and returns a boolean indicating success.
-//
-// A 422 from [Client.SubmitEventFraudLabels] or [Client.SubmitBulkFraudLabels] converts with the code
-// [ErrorCodeLabelSubmissionRejected]. Use [AsLabelSubmissionRejectedError] to read the reasons for each event.
 func AsErrorResponse(err error) (*ErrorResponse, bool) {
 	return firstModel(err, func(m interface{}) (*ErrorResponse, bool) {
 		if v, ok := modelAs[ErrorResponse](m); ok {

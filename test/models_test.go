@@ -74,21 +74,4 @@ func TestUnsupportedEnumValueDeserialization(t *testing.T) {
 		assert.NotNil(t, event.Bot)
 		assert.Equal(t, "unknown-value", string(*event.Bot))
 	})
-
-	t.Run("Returns event with unknown vpn_origin_country_confidence", func(t *testing.T) {
-		event := runTest(t, func(responseBody map[string]interface{}) {
-			responseBody["vpn_origin_country_confidence"] = "unknown-value"
-		})
-		if assert.NotNil(t, event.VpnOriginCountryConfidence) {
-			assert.Equal(t, "unknown-value", string(*event.VpnOriginCountryConfidence))
-		}
-	})
-
-	t.Run("Returns event without vpn_origin_country_confidence", func(t *testing.T) {
-		event := runTest(t, func(responseBody map[string]interface{}) {
-			responseBody["vpn_origin_country"] = "unknown"
-			delete(responseBody, "vpn_origin_country_confidence")
-		})
-		assert.Nil(t, event.VpnOriginCountryConfidence)
-	})
 }
