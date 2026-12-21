@@ -462,8 +462,8 @@ func TestLabelErrorResponses(t *testing.T) {
 	}
 }
 
-// TestLabelRejections checks that a 422 is an error with no result, and that its body unwraps
-// through AsLabelSubmissionRejectedError and, as a plain error response, through AsErrorResponse.
+// TestLabelRejections checks that a 422 returns an error and no result, and that both error
+// helpers read its body.
 func TestLabelRejections(t *testing.T) {
 	ctx := context.Background()
 

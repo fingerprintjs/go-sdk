@@ -134,7 +134,7 @@ func main() {
 ```
 
 ### Fraud Labels
-If the API rejects a label submission, `SubmitEventFraudLabels` and `SubmitBulkFraudLabels` return an error with HTTP status 422 and a nil result. Nothing in the submission was stored or queued. `AsErrorResponse` reads the error as usual, with the code `fingerprint.ErrorCodeLabelSubmissionRejected`. `AsLabelSubmissionRejectedError` also lists the reasons for each event at fault:
+If a label submission contains events that can't be labeled, the API rejects it in full: `SubmitEventFraudLabels` and `SubmitBulkFraudLabels` return an error with HTTP status 422 and a nil result, and nothing in the submission is stored or queued. `AsErrorResponse` reads the error as usual, with the code `fingerprint.ErrorCodeLabelSubmissionRejected`. `AsLabelSubmissionRejectedError` also lists the reasons for each event at fault:
 ```go
 _, _, err := client.SubmitBulkFraudLabels(context.TODO(), req)
 if err != nil {
@@ -149,7 +149,7 @@ if err != nil {
 }
 ```
 
-The `SourceID` of a rejected submission is only for contacting support. The submission was not created, so `GetLabelSubmission` returns a 404 for it.
+Include the `SourceID` of a rejected submission when contacting support. The submission was not accepted, so `GetLabelSubmission` returns a 404 for it.
 
 ## Sealed results
 

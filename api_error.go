@@ -1,10 +1,9 @@
 package fingerprint
 
-// AsErrorResponse returns the [ErrorResponse] carried by err, or false when err carries none.
+// AsErrorResponse attempts to convert an error to an [openapi.ErrorResponse] and returns a boolean indicating success.
 //
-// A 422 from [Client.SubmitEventFraudLabels] or [Client.SubmitBulkFraudLabels] also returns
-// true, with the code [ErrorCodeLabelSubmissionRejected]. To read the reasons listed for the
-// events at fault, use [AsLabelSubmissionRejectedError].
+// A 422 from [Client.SubmitEventFraudLabels] or [Client.SubmitBulkFraudLabels] converts with the code
+// [ErrorCodeLabelSubmissionRejected]. Use [AsLabelSubmissionRejectedError] to read the reasons for each event.
 func AsErrorResponse(err error) (*ErrorResponse, bool) {
 	if v, ok := errorModel[ErrorResponse](err); ok {
 		return v, true
@@ -17,10 +16,7 @@ func AsErrorResponse(err error) (*ErrorResponse, bool) {
 
 // AsLabelSubmissionRejectedError returns the rejection carried by an error from
 // [Client.SubmitEventFraudLabels] or [Client.SubmitBulkFraudLabels] when the API rejected the
-// submission with a 422. It returns false for any other error.
-//
-// Nothing in a rejected submission was stored or queued. LabelSubmissionErrors lists the
-// reasons for each event at fault, so they can all be fixed before submitting again.
+// submission (HTTP 422). It returns false for any other error.
 func AsLabelSubmissionRejectedError(err error) (*LabelSubmissionRejectedError, bool) {
 	return errorModel[LabelSubmissionRejectedError](err)
 }
@@ -31,9 +27,8 @@ type modelError interface {
 	Model() interface{}
 }
 
-// errorModel returns the first response body of type T carried by err or by an error it wraps,
-// or false when there is none. Unlike errors.As, it keeps looking past errors whose body has
-// another type, so an unrelated error earlier in a joined or wrapped chain doesn't hide ours.
+// errorModel returns the response body of type T carried by err or an error it wraps, or false
+// when there is none. Unlike errors.As, it skips errors whose body has another type.
 func errorModel[T any](err error) (*T, bool) {
 	if err == nil {
 		return nil, false
