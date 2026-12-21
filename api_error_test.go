@@ -83,6 +83,8 @@ func TestErrorHelpersReadAnyModelError(t *testing.T) {
 		"wrapped rejection":                       {err: fmt.Errorf("submit: %w", customModelError{model: rejection}), wantCode: fingerprint.ErrorCodeLabelSubmissionRejected, wantRejection: true},
 		"ErrorResponse after another model error": {err: errors.Join(other, customModelError{model: errResp}), wantCode: fingerprint.ErrorCodeEventNotFound},
 		"rejection after another model error":     {err: fmt.Errorf("%w: %w", other, customModelError{model: rejection}), wantCode: fingerprint.ErrorCodeLabelSubmissionRejected, wantRejection: true},
+		"rejection joined before ErrorResponse":   {err: errors.Join(customModelError{model: rejection}, customModelError{model: errResp}), wantCode: fingerprint.ErrorCodeLabelSubmissionRejected, wantRejection: true},
+		"ErrorResponse joined before rejection":   {err: errors.Join(customModelError{model: errResp}, customModelError{model: rejection}), wantCode: fingerprint.ErrorCodeEventNotFound, wantRejection: true},
 		"nil pointer ErrorResponse":               {err: customModelError{model: (*fingerprint.ErrorResponse)(nil)}},
 		"nil pointer rejection":                   {err: customModelError{model: (*fingerprint.LabelSubmissionRejectedError)(nil)}},
 		"model of another type":                   {err: other},
