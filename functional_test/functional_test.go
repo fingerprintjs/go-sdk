@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -119,6 +120,80 @@ func TestApiFunctional(t *testing.T) {
 			assert.NoError(t, err)
 			assert.NotNil(t, oldGetEvent)
 			assert.Equal(t, oldEvent.EventID, oldGetEvent.EventID)
+		})
+	})
+
+	// non_fraud keeps reruns safe on the shared test workspace.
+	labels := []fingerprint.LabelSubmissionLabel{{Label: "non_fraud", State: true}}
+
+	t.Run("SubmitEventFraudLabels", func(t *testing.T) {
+		result, _, err := client.SubmitEventFraudLabels(context.Background(), fingerprint.LabelSubmissionEventRequest{
+			EventID: eventId,
+			Labels:  labels,
+		})
+
+		require.NoError(t, err)
+		assert.Equal(t, eventId, result.EventID)
+		assert.Contains(t, []fingerprint.LabelSubmissionEventOutcome{
+			fingerprint.LabelSubmissionEventOutcomeApplied,
+			fingerprint.LabelSubmissionEventOutcomeUnchanged,
+		}, result.Status)
+		assert.NotEmpty(t, result.SourceID)
+	})
+
+	t.Run("SubmitBulkFraudLabels and GetLabelSubmission", func(t *testing.T) {
+		result, _, err := client.SubmitBulkFraudLabels(context.Background(), fingerprint.LabelSubmissionBulkRequest{
+			Events: []fingerprint.LabelSubmissionBulkEvent{{EventID: eventId, Labels: labels}},
+		})
+		require.NoError(t, err)
+		assert.Equal(t, fingerprint.LabelSubmissionBulkOutcomeQueued, result.Status)
+		require.NotEmpty(t, result.SourceID)
+
+		submission, _, err := client.GetLabelSubmission(context.Background(), result.SourceID)
+
+		require.NoError(t, err)
+		assert.Equal(t, result.SourceID, submission.SourceID)
+		assert.Equal(t, "server_api", submission.SourceType)
+	})
+
+	t.Run("GetLabelSubmission error 404", func(t *testing.T) {
+		submission, _, err := client.GetLabelSubmission(context.Background(), "1662542583652.pLBzes")
+
+		assert.Nil(t, submission)
+		errorResponse, ok := fingerprint.AsErrorResponse(err)
+		require.True(t, ok)
+		assert.Equal(t, fingerprint.ErrorCodeLabelSubmissionNotFound, errorResponse.Error.Code)
+	})
+
+	t.Run("StartFraudLabelsUpload", func(t *testing.T) {
+		result, _, err := client.StartFraudLabelsUpload(context.Background(), fingerprint.LabelSubmissionUploadRequest{
+			FileName: "go-sdk-functional-test.csv",
+		})
+
+		require.NoError(t, err)
+		assert.NotEmpty(t, result.SourceID)
+		assert.True(t, strings.HasPrefix(result.UploadURL, "https://"))
+		assert.NotEmpty(t, result.UploadHeaders)
+	})
+
+	t.Run("ListLabelSubmissions", func(t *testing.T) {
+		t.Run("with limit", func(t *testing.T) {
+			result, _, err := client.ListLabelSubmissions(context.Background(), fingerprint.NewListLabelSubmissionsRequest().Limit(2))
+
+			require.NoError(t, err)
+			assert.LessOrEqual(t, len(result.Submissions), 2)
+		})
+
+		t.Run("with status filter", func(t *testing.T) {
+			// Other test runs share this workspace, so only check that the filter is applied.
+			result, _, err := client.ListLabelSubmissions(context.Background(), fingerprint.NewListLabelSubmissionsRequest().
+				Status([]fingerprint.LabelSubmissionStatus{fingerprint.LabelSubmissionStatusCompleted}).
+				Limit(5))
+
+			require.NoError(t, err)
+			for _, s := range result.Submissions {
+				assert.Equal(t, fingerprint.LabelSubmissionStatusCompleted, s.Status)
+			}
 		})
 	})
 }
