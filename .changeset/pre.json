@@ -4,5 +4,14 @@
   "initialVersions": {
     "go-sdk": "8.10.1"
   },
-  "changesets": []
+  "changesets": [
+    "event-rule-action-ruleset-updated-at",
+    "frozen-fingerprint-api",
+    "label-submissions-async",
+    "labels-client",
+    "labels-endpoint",
+    "labels-rejected-error",
+    "labels-smart-signal-fields",
+    "vpn-origin-country-confidence"
+  ]
 }
