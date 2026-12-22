@@ -447,27 +447,90 @@ func TestLabelErrorResponses(t *testing.T) {
 	}
 }
 
-// TestLabelRejections checks that a 422 returns an error and no result.
+// TestLabelRejections checks that a 422 returns an error and no result, and that both error
+// helpers read its body.
 func TestLabelRejections(t *testing.T) {
 	ctx := context.Background()
 
+	assertRejection := func(t *testing.T, fixture string, res *http.Response, err error) {
+		t.Helper()
+		require.Error(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, 422, res.StatusCode)
+
+		want := readFixture[fingerprint.LabelSubmissionRejectedError](t, fixture)
+		rejection, ok := fingerprint.AsLabelSubmissionRejectedError(err)
+		require.True(t, ok, "AsLabelSubmissionRejectedError")
+		assert.Equal(t, fingerprint.ErrorCodeLabelSubmissionRejected, rejection.Error.Code)
+		assert.Equal(t, "1786370416667.4gsLK5", rejection.SourceID)
+		assert.Equal(t, want, *rejection)
+
+		errResp, ok := fingerprint.AsErrorResponse(err)
+		require.True(t, ok, "AsErrorResponse")
+		assert.Equal(t, fingerprint.ErrorCodeLabelSubmissionRejected, errResp.Error.Code)
+		assert.Equal(t, want.Error, errResp.Error)
+	}
+
 	t.Run("SubmitEventFraudLabels", func(t *testing.T) {
-		ts := labelAPIServer(t, http.MethodPost, "/labels", "", 422, "mocks/labels/labels_422_rejected.json", nil)
+		fixture := "mocks/labels/labels_422_rejected.json"
+		ts := labelAPIServer(t, http.MethodPost, "/labels", "", 422, fixture, nil)
 
 		result, res, err := labelAPIClient(ts).SubmitEventFraudLabels(ctx, fingerprint.LabelSubmissionEventRequest{})
 
-		require.Error(t, err)
 		assert.Nil(t, result)
-		assert.Equal(t, 422, res.StatusCode)
+		assertRejection(t, fixture, res, err)
+		rejection, _ := fingerprint.AsLabelSubmissionRejectedError(err)
+		require.NotNil(t, rejection)
+		reasons := rejection.LabelSubmissionErrors["1735401600000.AbCdEf"]
+		require.Len(t, reasons, 1)
+		assert.Equal(t, "event_too_old", string(reasons[0].Code))
 	})
 
 	t.Run("SubmitBulkFraudLabels", func(t *testing.T) {
-		ts := labelAPIServer(t, http.MethodPost, "/labels/bulk", "", 422, "mocks/labels/bulk_422_rejected.json", nil)
+		fixture := "mocks/labels/bulk_422_rejected.json"
+		ts := labelAPIServer(t, http.MethodPost, "/labels/bulk", "", 422, fixture, nil)
 
 		result, res, err := labelAPIClient(ts).SubmitBulkFraudLabels(ctx, fingerprint.LabelSubmissionBulkRequest{})
 
-		require.Error(t, err)
 		assert.Nil(t, result)
-		assert.Equal(t, 422, res.StatusCode)
+		assertRejection(t, fixture, res, err)
+		rejection, _ := fingerprint.AsLabelSubmissionRejectedError(err)
+		require.NotNil(t, rejection)
+		assert.Len(t, rejection.LabelSubmissionErrors, 2)
+		reasons := rejection.LabelSubmissionErrors["1786370410000.Zq8RtY"]
+		require.Len(t, reasons, 1)
+		assert.Equal(t, "duplicate_event_id", string(reasons[0].Code))
+	})
+
+	unrecognised := func(t *testing.T) *httptest.Server {
+		ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(422)
+			_, _ = w.Write([]byte(`{"foo":1}`))
+		}))
+		t.Cleanup(ts.Close)
+		return ts
+	}
+	assertNoHelperUnwraps := func(t *testing.T, err error) {
+		t.Helper()
+		require.Error(t, err)
+		_, ok := fingerprint.AsLabelSubmissionRejectedError(err)
+		assert.False(t, ok, "AsLabelSubmissionRejectedError")
+		_, ok = fingerprint.AsErrorResponse(err)
+		assert.False(t, ok, "AsErrorResponse")
+	}
+
+	t.Run("SubmitEventFraudLabels with an unrecognised 422 body", func(t *testing.T) {
+		result, _, err := labelAPIClient(unrecognised(t)).SubmitEventFraudLabels(ctx, fingerprint.LabelSubmissionEventRequest{})
+
+		assert.Nil(t, result)
+		assertNoHelperUnwraps(t, err)
+	})
+
+	t.Run("SubmitBulkFraudLabels with an unrecognised 422 body", func(t *testing.T) {
+		result, _, err := labelAPIClient(unrecognised(t)).SubmitBulkFraudLabels(ctx, fingerprint.LabelSubmissionBulkRequest{})
+
+		assert.Nil(t, result)
+		assertNoHelperUnwraps(t, err)
 	})
 }

@@ -311,6 +311,7 @@ Class | Method | HTTP request | Description
  - [LabelSubmissionEventRequest](docs/LabelSubmissionEventRequest.md)
  - [LabelSubmissionEventResult](docs/LabelSubmissionEventResult.md)
  - [LabelSubmissionLabel](docs/LabelSubmissionLabel.md)
+ - [LabelSubmissionRejectedError](docs/LabelSubmissionRejectedError.md)
  - [LabelSubmissionSearch](docs/LabelSubmissionSearch.md)
  - [LabelSubmissionStatus](docs/LabelSubmissionStatus.md)
  - [LabelSubmissionUploadDestination](docs/LabelSubmissionUploadDestination.md)
@@ -342,6 +343,7 @@ Class | Method | HTTP request | Description
  - [VPNMethods](docs/VPNMethods.md)
  - [Velocity](docs/Velocity.md)
  - [VelocityData](docs/VelocityData.md)
+ - [VpnOriginCountryConfidence](docs/VpnOriginCountryConfidence.md)
  - [WebGlBasics](docs/WebGlBasics.md)
  - [WebGlExtensions](docs/WebGlExtensions.md)
 

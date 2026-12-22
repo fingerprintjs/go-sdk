@@ -23,6 +23,8 @@ var _ MappedNullable = &EventRuleActionAllow{}
 type EventRuleActionAllow struct {
 	// The ID of the evaluated ruleset.
 	RulesetID string `json:"ruleset_id"`
+	// When the ruleset was last updated in the Dashboard, as an RFC 3339 timestamp in UTC with millisecond precision. Ruleset updates take effect asynchronously, so a recently updated ruleset may still use its previous configuration for a short time.
+	RulesetUpdatedAt *string `json:"ruleset_updated_at,omitempty"`
 	// The ID of the rule that matched the identification event.
 	RuleID *string `json:"rule_id,omitempty"`
 	// The expression of the rule that matched the identification event.
@@ -45,6 +47,9 @@ func (o EventRuleActionAllow) MarshalJSON() ([]byte, error) {
 func (o EventRuleActionAllow) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["ruleset_id"] = o.RulesetID
+	if !IsNil(o.RulesetUpdatedAt) {
+		toSerialize["ruleset_updated_at"] = o.RulesetUpdatedAt
+	}
 	if !IsNil(o.RuleID) {
 		toSerialize["rule_id"] = o.RuleID
 	}
@@ -100,6 +105,7 @@ func (o *EventRuleActionAllow) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "ruleset_id")
+		delete(additionalProperties, "ruleset_updated_at")
 		delete(additionalProperties, "rule_id")
 		delete(additionalProperties, "rule_expression")
 		delete(additionalProperties, "type")

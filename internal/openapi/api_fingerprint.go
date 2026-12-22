@@ -88,8 +88,8 @@ type FingerprintAPI interface {
 		Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the
 	Dashboard. Submission details are retained for 30 days.
 
-	Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and
-	`errors` reflect the batches processed so far.
+	Poll until `status` is `completed`, `failed` or `expired`. While the submission is `queued` or `running`, the
+	totals and `errors` reflect the batches processed so far.
 
 	`errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an
 	invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25
@@ -228,7 +228,7 @@ type FingerprintAPI interface {
 		Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a
 	time. The submission is processed asynchronously — a `202` response indicates the submitted data passed
 	structural and semantic validation (fields are typed correctly, required fields are present, events are not too
-	old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.
+	old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.
 
 	Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the
 	`source_id` from the `202` response.
@@ -253,7 +253,7 @@ type FingerprintAPI interface {
 
 		Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200`
 	response means the labels were stored (`status: applied`), or that the event already had them (`status:
-	unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`.
+	unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why.
 
 
 
@@ -680,8 +680,8 @@ GetLabelSubmission Get a label submission
 Gets the status of an async label submission, made through `POST /labels/bulk`, `POST /labels/upload` or the
 Dashboard. Submission details are retained for 30 days.
 
-Poll until `status` is `completed` or `failed`. While the submission is `queued` or `running`, the totals and
-`errors` reflect the batches processed so far.
+Poll until `status` is `completed`, `failed` or `expired`. While the submission is `queued` or `running`, the
+totals and `errors` reflect the batches processed so far.
 
 `errors` maps an event ID to the problems found with that event. Problems not tied to a single event, such as an
 invalid file header or a row whose event ID couldn't be read, are listed in `submission_errors`. At most 25
@@ -2064,7 +2064,7 @@ SubmitBulkFraudLabels Submit a batch of Fraud Labels
 Submits a batch of label updates. Accepts event IDs up to six months old, and a maximum of 1,000 events at a
 time. The submission is processed asynchronously — a `202` response indicates the submitted data passed
 structural and semantic validation (fields are typed correctly, required fields are present, events are not too
-old). A `422` with `status: rejected` means nothing in the submission was queued; see `errors`.
+old). A `422` means nothing in the submission was queued; its `label_submission_errors` says why.
 
 Track the queued submission's progress and per-event results with `GET /label-submissions/{source_id}`, using the
 `source_id` from the `202` response.
@@ -2182,7 +2182,7 @@ func (a *FingerprintAPIService) SubmitBulkFraudLabelsExecute(ctx context.Context
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
-			var v LabelSubmissionBulkResult
+			var v LabelSubmissionRejectedError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2252,7 +2252,7 @@ SubmitEventFraudLabels Submit Fraud Labels for an event
 
 Submits labels for a single event, no more than 30 days old. The submission is processed synchronously — a `200`
 response means the labels were stored (`status: applied`), or that the event already had them (`status:
-unchanged`). A `422` with `status: rejected` means the labels were not stored; see `errors`.
+unchanged`). A `422` means the labels were not stored; its `label_submission_errors` says why.
 
 	Returns ApiSubmitEventFraudLabelsRequest
 */
@@ -2363,7 +2363,7 @@ func (a *FingerprintAPIService) SubmitEventFraudLabelsExecute(ctx context.Contex
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
-			var v LabelSubmissionEventResult
+			var v LabelSubmissionRejectedError
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

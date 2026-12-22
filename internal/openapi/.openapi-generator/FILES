@@ -49,6 +49,7 @@ docs/LabelSubmissionEventOutcome.md
 docs/LabelSubmissionEventRequest.md
 docs/LabelSubmissionEventResult.md
 docs/LabelSubmissionLabel.md
+docs/LabelSubmissionRejectedError.md
 docs/LabelSubmissionSearch.md
 docs/LabelSubmissionStatus.md
 docs/LabelSubmissionUploadDestination.md
@@ -80,6 +81,7 @@ docs/VPNConfidence.md
 docs/VPNMethods.md
 docs/Velocity.md
 docs/VelocityData.md
+docs/VpnOriginCountryConfidence.md
 docs/WebGlBasics.md
 docs/WebGlExtensions.md
 model_bot_info.go
@@ -123,6 +125,7 @@ model_label_submission_event_outcome.go
 model_label_submission_event_request.go
 model_label_submission_event_result.go
 model_label_submission_label.go
+model_label_submission_rejected_error.go
 model_label_submission_search.go
 model_label_submission_status.go
 model_label_submission_upload_destination.go
@@ -154,6 +157,7 @@ model_velocity.go
 model_velocity_data.go
 model_vpn_confidence.go
 model_vpn_methods.go
+model_vpn_origin_country_confidence.go
 model_web_gl_basics.go
 model_web_gl_extensions.go
 response.go
