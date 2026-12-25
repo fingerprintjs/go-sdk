@@ -1,5 +1,15 @@
 # fingerprinttest
 
+## 1.1.0
+
+### Minor Changes
+
+- Add `fingerprint.LabelsClient` support to `MockClient`, with a `Set...Response` helper for each label method: `SubmitEventFraudLabels`, `SubmitBulkFraudLabels`, `StartFraudLabelsUpload`, `ListLabelSubmissions`, and `GetLabelSubmission`. Requires go-sdk `v8.11.0` or later.
+
+### Patch Changes
+
+- Fix a panic in `MockClient` when a mocked method is set up to return untyped `nil` values, such as `.Return(nil, nil, err)`.
+
 ## 1.0.1
 
 ### Patch Changes
