@@ -242,6 +242,56 @@ func main() {
 
 To learn more, refer to example located in [example/webhookSignature/main.go](example/webhookSignature/main.go).
 
+## Fraud Labels
+
+Use `SubmitEventFraudLabels` to apply or remove Fraud Labels on a single event. The event must be no more than 30 days old.
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "github.com/fingerprintjs/go-sdk/v8"
+)
+
+func main() {
+    client := fingerprint.New(
+        fingerprint.WithAPIKey("SECRET_API_KEY"),
+        fingerprint.WithRegion(fingerprint.RegionUS),
+    )
+
+    result, _, err := client.SubmitEventFraudLabels(context.Background(), fingerprint.LabelSubmissionEventRequest{
+        EventID: "<EVENT_ID>",
+        Labels: []fingerprint.LabelSubmissionLabel{
+            {Label: "payment_fraud", State: true},
+            {Label: "non_fraud", State: false},
+        },
+    })
+    if err != nil {
+        // 422: nothing was stored, the reasons are keyed by event ID
+        if rejected, ok := fingerprint.AsLabelSubmissionRejectedError(err); ok {
+            for eventID, reasons := range rejected.LabelSubmissionErrors {
+                for _, reason := range reasons {
+                    log.Printf("Rejected %s: %s - %s", eventID, reason.Code, reason.Message)
+                }
+            }
+        }
+        log.Fatal(err)
+    }
+
+    // `applied` if the labels were stored, `unchanged` if the event already had them
+    fmt.Printf("Submission %s: %s\n", result.SourceID, result.Status)
+}
+```
+
+To label many events at once, or events that are more than 30 days old, use `SubmitBulkFraudLabels` or upload a CSV file with `StartFraudLabelsUpload`. Both are processed asynchronously. Track their progress with `GetLabelSubmission` or list past submissions with `ListLabelSubmissions`. See [example/submitEventFraudLabels/main.go](example/submitEventFraudLabels/main.go) for a runnable example and [Documentation for API Endpoints](#documentation-for-api-endpoints) for the reference of each method.
+
+> [!WARNING]
+> The Fraud Labels API is exclusively supported for customers on the Enterprise Plan. If you do not have this feature enabled on your subscription, a 403 with the `feature_not_enabled` error code is returned.
+
 ## Testing
 
 The [`fingerprinttest`](https://pkg.go.dev/github.com/fingerprintjs/go-sdk/fingerprinttest) package provides a pre-built mock for `ClientInterface` and `LabelsClient` so you can test code that depends on the Fingerprint SDK without making real API calls.
