@@ -48,6 +48,7 @@ package main
 
 import (
     "context"
+    "errors"
     "fmt"
     "github.com/fingerprintjs/go-sdk/v8"
     "log"
@@ -68,6 +69,11 @@ func main() {
     fmt.Printf("%+v\n", httpRes)
     
     if err != nil {
+        // The SDK rejected the event ID, so no request was sent
+        if errors.Is(err, fingerprint.ErrInvalidArgument) {
+            log.Fatalf("Invalid event ID: %v", err)
+        }
+
         if errResp, ok := fingerprint.AsErrorResponse(err); ok {
             switch errResp.Error.Code {
             case fingerprint.ErrorCodeEventNotFound:

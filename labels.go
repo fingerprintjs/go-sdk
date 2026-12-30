@@ -49,7 +49,8 @@ func (c *Client) labelsClient(op string) (LabelsClient, error) {
 	return nil, nil
 }
 
-// GetLabelSubmission gets a label submission by its source ID. See
+// GetLabelSubmission gets a label submission by its source ID. A value that is not a valid
+// identifier is rejected with [ErrInvalidArgument] before a request is sent. See
 // [openapi.FingerprintAPI.GetLabelSubmission] for details.
 func (c *Client) GetLabelSubmission(ctx context.Context, sourceID string) (*LabelSubmission, *http.Response, error) {
 	m, err := c.labelsClient("GetLabelSubmission")

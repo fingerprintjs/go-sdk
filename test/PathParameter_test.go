@@ -3,10 +3,12 @@ package test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -173,8 +175,52 @@ func TestPathParameterDotSegmentIsRejected(t *testing.T) {
 				// The message stays generic on purpose: it must not tell a caller
 				// which values are rejected, since it can surface to end users.
 				assert.EqualError(t, err, fmt.Sprintf("invalid value for path parameter %s", endpoint.Param))
+				assert.ErrorIs(t, err, fingerprint.ErrInvalidArgument)
+				// It matches the sentinel without wrapping it, so printing the
+				// error tree doesn't repeat the message.
+				assert.NoError(t, errors.Unwrap(err))
+				assert.ErrorIs(t, fmt.Errorf("wrapped: %w", err), fingerprint.ErrInvalidArgument)
 				assert.False(t, requested, "no request should have been sent")
 			})
 		}
+	}
+}
+
+// TestOtherErrorsAreNotInvalidArgument asserts that network and API errors can be
+// told apart from a rejected ID.
+func TestOtherErrorsAreNotInvalidArgument(t *testing.T) {
+	for _, endpoint := range pathParameterEndpoints() {
+		t.Run(fmt.Sprintf("%s: Network error", endpoint.Name), func(t *testing.T) {
+			ts := httptest.NewServer(http.NotFoundHandler())
+			ts.Close()
+
+			client := fingerprint.New(fingerprint.WithAPIKey("api_key"), fingerprint.WithBaseURL(ts.URL))
+
+			err := endpoint.Call(client, "id")
+
+			var urlErr *url.Error
+			assert.ErrorAs(t, err, &urlErr)
+			assert.NotErrorIs(t, err, fingerprint.ErrInvalidArgument)
+		})
+
+		t.Run(fmt.Sprintf("%s: API error", endpoint.Name), func(t *testing.T) {
+			ts := httptest.NewServer(http.HandlerFunc(func(
+				w http.ResponseWriter,
+				r *http.Request,
+			) {
+				w.Header().Set("Content-Type", "application/json")
+				w.WriteHeader(http.StatusNotFound)
+				_, _ = w.Write([]byte(`{"error":{"code":"event_not_found","message":"not found"}}`))
+			}))
+			defer ts.Close()
+
+			client := fingerprint.New(fingerprint.WithAPIKey("api_key"), fingerprint.WithBaseURL(ts.URL))
+
+			err := endpoint.Call(client, "id")
+
+			_, ok := fingerprint.AsErrorResponse(err)
+			assert.True(t, ok)
+			assert.NotErrorIs(t, err, fingerprint.ErrInvalidArgument)
+		})
 	}
 }

@@ -1,5 +1,12 @@
 package fingerprint
 
+import "github.com/fingerprintjs/go-sdk/v8/internal/argerr"
+
+// ErrInvalidArgument is returned when an argument passed to the SDK is invalid. No request is sent,
+// so retrying with the same argument fails again. Check for it with [errors.Is], because the
+// returned error has its own message.
+var ErrInvalidArgument = argerr.ErrInvalidArgument
+
 // AsErrorResponse attempts to convert an error to an [openapi.ErrorResponse] and returns a boolean indicating success.
 func AsErrorResponse(err error) (*ErrorResponse, bool) {
 	return firstModel(err, func(m interface{}) (*ErrorResponse, bool) {
