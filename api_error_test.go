@@ -23,6 +23,18 @@ func ExampleAsErrorResponse() {
 
 }
 
+func ExampleErrInvalidArgument() {
+	client := fingerprint.New(fingerprint.WithAPIKey("SECRET_API_KEY"))
+
+	_, _, err := client.GetEvent(context.TODO(), "..")
+
+	if errors.Is(err, fingerprint.ErrInvalidArgument) {
+		fmt.Println("invalid event ID, no request was sent")
+	}
+
+	// Output: invalid event ID, no request was sent
+}
+
 func ExampleAsLabelSubmissionRejectedError() {
 	client := fingerprint.New(fingerprint.WithAPIKey("SECRET_API_KEY"))
 

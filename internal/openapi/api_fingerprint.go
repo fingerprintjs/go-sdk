@@ -20,6 +20,8 @@ import (
 	"reflect"
 	"strings"
 	"time"
+
+	"github.com/fingerprintjs/go-sdk/v8/internal/argerr"
 )
 
 type FingerprintAPI interface {
@@ -365,7 +367,7 @@ func (a *FingerprintAPIService) DeleteVisitorDataExecute(ctx context.Context, r 
 	localVarPath := localBasePath + "/visitors/{visitor_id}"
 	escapedVisitorID := url.PathEscape(parameterValueToString(r.visitorID, "visitorID"))
 	if escapedVisitorID == "." || escapedVisitorID == ".." {
-		return nil, reportError("invalid value for path parameter visitorID")
+		return nil, argerr.New("invalid value for path parameter visitorID")
 	}
 	localVarPath = strings.ReplaceAll(localVarPath, "{"+"visitor_id"+"}", escapedVisitorID)
 
@@ -519,7 +521,7 @@ func (a *FingerprintAPIService) GetEventExecute(ctx context.Context, r ApiGetEve
 	localVarPath := localBasePath + "/events/{event_id}"
 	escapedEventID := url.PathEscape(parameterValueToString(r.eventID, "eventID"))
 	if escapedEventID == "." || escapedEventID == ".." {
-		return localVarReturnValue, nil, reportError("invalid value for path parameter eventID")
+		return localVarReturnValue, nil, argerr.New("invalid value for path parameter eventID")
 	}
 	localVarPath = strings.ReplaceAll(localVarPath, "{"+"event_id"+"}", escapedEventID)
 
@@ -736,7 +738,7 @@ func (a *FingerprintAPIService) GetLabelSubmissionExecute(ctx context.Context, r
 	localVarPath := localBasePath + "/label-submissions/{source_id}"
 	escapedSourceID := url.PathEscape(parameterValueToString(r.sourceID, "sourceID"))
 	if escapedSourceID == "." || escapedSourceID == ".." {
-		return localVarReturnValue, nil, reportError("invalid value for path parameter sourceID")
+		return localVarReturnValue, nil, argerr.New("invalid value for path parameter sourceID")
 	}
 	localVarPath = strings.ReplaceAll(localVarPath, "{"+"source_id"+"}", escapedSourceID)
 
@@ -2481,7 +2483,7 @@ func (a *FingerprintAPIService) UpdateEventExecute(ctx context.Context, r ApiUpd
 	localVarPath := localBasePath + "/events/{event_id}"
 	escapedEventID := url.PathEscape(parameterValueToString(r.eventID, "eventID"))
 	if escapedEventID == "." || escapedEventID == ".." {
-		return nil, reportError("invalid value for path parameter eventID")
+		return nil, argerr.New("invalid value for path parameter eventID")
 	}
 	localVarPath = strings.ReplaceAll(localVarPath, "{"+"event_id"+"}", escapedEventID)
 
